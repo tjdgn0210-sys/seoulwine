@@ -237,12 +237,6 @@ footer b { color: #FFFFFF; }
 .hx-grp { position: absolute; left: 0; right: 0; top: 0; bottom: 32px; z-index: 1; display: flex; align-items: flex-end; justify-content: center; transform-style: preserve-3d; }
 .hx-ph { position: relative; flex: none; transform: rotate(var(--r, 0deg)); transform-origin: 50% 100%; }
 .hx-rise, .hx-fl { position: relative; }
-/* 병 위를 지나는 빛: 아주 얇고 희미하게, 빠르게. 상품 모양(알파) 마스크 안에서만 보임 */
-.hx-glint { position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: linear-gradient(112deg, rgba(255, 255, 255, 0) 47.6%, rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, 0) 52.4%) 0 0 / 300% 100% no-repeat;
-  -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }
-.hero.hx-on .slide.play .hx-glint { animation: hxGlint .45s linear var(--gd, 1.2s) 1 both; }
-@keyframes hxGlint { 0% { opacity: .3; background-position: 100% 0; } 99% { opacity: .3; background-position: 0% 0; } 100% { opacity: 0; background-position: 0% 0; } }
 .hx-img { display: block; height: 300px; width: auto; max-width: none; -webkit-user-drag: none; user-select: none; filter: drop-shadow(0 18px 16px rgba(40, 24, 10, .26)); }
 
 /* 입장 애니메이션: 슬라이드가 활성화될 때마다 .play 재부여로 다시 재생 */
@@ -523,13 +517,16 @@ const HX = (() => {
   const DUR = 5000, STEP = 100, WORD = 90;
   const DARK = new Set(['gift', 'premium', 'whisky']);
   // 배너별 사진 배치: H = 데스크톱 기준 높이(px, 원본 1200px의 절반 이하), R = 회전(±5° 이내), ov = 사진 간 겹침(px)
-  // 배너별 배치: B = 병 높이 목표(px), P = [이미지 높이 중 병 비율, 아래·왼쪽·오른쪽 투명 여백 비율(실측)], ov = 사진 사이 겹침(px), R = 회전(±5° 이내)
+  // 배너별 배치(PPT 기준). M = 이미지 실측값(원본 px): bt 병 높이, bx 상자 높이(세트), l·r 내용 좌우 끝, b 내용 바닥, W·H 원본 크기
+  // 크기 규칙: 병 표시 높이 = HB(모든 병 같음), 세트는 상자가 HB×1.05를 넘지 않게 세트 전체를 축소, 바닥선 정렬
+  const HB = 340;
+  const m = (bt, bx, l, r, b, W, H) => ({ bt, bx, l, r, b, W, H });
   const CFG = {
-    b2b: { kw: ['수량', '예산'], B: [350, 350, 350], P: [[1, 0, .058, .057], [.97, .034, .03, .008], [.98, .003, .008, .009]], ov: [-14, -10], R: [0, 0, 0], z: [1, 2, 3] },
-    gift: { kw: [], B: [300, 380, 300], P: [[.99, .007, .051, .046], [.9, .014, .267, .265], [.89, .014, .175, .147]], ov: [-40, -6], R: [-3, 0, 3], z: [1, 3, 2] },
-    premium: { kw: ['그랑크뤼', '프레스티지'], B: [380, 390], P: [[1, .001, .032, .032], [1, .003, .14, .14]], ov: [-6], R: [0, 0], z: [2, 1] },
-    deal: { kw: [], B: [360, 350, 350], P: [[.95, .052, .022, .001], [1, 0, .058, .057], [.98, .003, .008, .009]], ov: [-8, -6], R: [-1.5, 0, 1.5], z: [2, 1, 3] },
-    whisky: { kw: [], B: [350, 350, 360], P: [[.94, .043, .144, .141], [.89, .014, .175, .147], [.9, .014, .267, .265]], ov: [-4, -30], R: [0, 0, 0], z: [1, 2, 3] }
+    b2b: { kw: ['수량', '예산'], gap: [8, 8], z: [1, 2, 3], M: [m(2160, 0, 52, 673, 2165, 725, 2170), m(1900, 0, 140, 972, 2416, 1000, 2534), m(3293, 3492, 19, 2322, 3505, 2336, 3520)] },
+    whisky: { kw: [], gap: [-4, -14], z: [1, 2, 3], M: [m(1192, 1209, 221, 845, 1348, 1052, 1495), m(2047, 2172, 849, 2358, 2611, 3072, 3072), m(2783, 2813, 1383, 2736, 3566, 4096, 4096)] },
+    premium: { kw: ['그랑크뤼', '프레스티지'], gap: [-8, -6], z: [1, 2, 3], M: [m(2656, 2956, 105, 1900, 2990, 2000, 3000), m(3000, 0, 2, 932, 3000, 932, 3000), m(2168, 0, 100, 622, 2168, 724, 2172)] },
+    gift: { kw: [], gap: [12, 12], z: [1, 2, 3], M: [m(1978, 2134, 404, 1616, 2400, 1792, 2400), m(2288, 0, 497, 1354, 2379, 1792, 2400), m(2220, 0, 478, 1314, 2400, 1792, 2400)] },
+    deal: { kw: [], gap: [8, 8], z: [1, 2, 3], M: [] }
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -593,7 +590,7 @@ const HX = (() => {
     copy += `<div class="ctas"><a href="#" class="btn lg hx-cta hx-e" style="--d:${t}ms" data-todo="${esc(b.todo)}">${esc(b.cta)}</a><a href="#" class="btn lg ghost hx-e" style="--d:${t + STEP}ms" data-todo="${esc(b.todo2)}">${esc(b.cta2)}</a></div>`;
     const photos = b.items.map((p, j) => {
       const dl = 250 + j * 140;
-      return `<div class="hx-ph" style="--r:${cfg.R[j] || 0}deg;z-index:${cfg.z[j] || 1}" data-b="${cfg.B[j] || 340}" data-p="${(cfg.P[j] || [1, 0]).join(',')}"><div class="hx-rise" style="--d:${dl}ms"><div class="hx-fl" style="--fd:${(3.2 + (j % 3) * .3).toFixed(1)}s;--fo:${(-j * .9).toFixed(1)}s"><img class="hx-img" src="${p.img}" alt="${esc(p.name)}" draggable="false"><i class="hx-glint" style="--m:url('${p.img}');--gd:${dl + 1000}ms"></i></div></div></div>`;
+      return `<div class="hx-ph" style="z-index:${cfg.z[j] || 1}" data-j="${j}"><div class="hx-rise" style="--d:${dl}ms"><div class="hx-fl" style="--fd:${(3.2 + (j % 3) * .3).toFixed(1)}s;--fo:0s"><img class="hx-img" src="${p.img}" alt="${esc(p.name)}" draggable="false"></div></div></div>`;
     }).join('');
     return `
     <div class="slide s-${esc(b.key)}${DARK.has(b.key) ? ' dark' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${d.banners.length}" data-kpi="${kpiAt}">
@@ -823,7 +820,7 @@ const HX = (() => {
       el, key: b.key, cfg, dark: DARK.has(b.key), timers: [], offT: 0, parApplied: false, fgDirty: false,
       inn: el.querySelector('.in'), copy: el.querySelector('.hx-copy'), stage: el.querySelector('.hx-stage'), grp: el.querySelector('.hx-grp'), parEl: el.querySelector('.hx-par'),
       cv: el.querySelector('.hx-cv'), fg: el.querySelector('.hx-fg'), kpiAt: +el.dataset.kpi,
-      imgs: [...el.querySelectorAll('.hx-ph')].map(ph => ({ ph, el: ph.querySelector('.hx-img'), B: +ph.dataset.b, P: ph.dataset.p.split(',').map(Number) })),
+      imgs: [...el.querySelectorAll('.hx-ph')].map(ph => ({ ph, el: ph.querySelector('.hx-img'), M: cfg.M[+ph.dataset.j] || null })),
       zone: { l: 0, t: 0, r: 0, b: 0 }, geo: { stage: { l: 0, t: 0, r: 1, b: 1 }, cx: 0, cy: 0, beamScale: 1 }, pw: 1, ph: 1
     };
     st.ctx = st.cv.getContext('2d');
@@ -838,22 +835,21 @@ const HX = (() => {
   }
 
   function fitPhotos(st) {
-    // 이미지마다 비율대로: 병 높이가 비슷해 보이도록 (병 높이 ÷ 병 비율) = 이미지 높이, 바닥선은 투명 여백만큼 내려 맞춤
-    const mob = innerWidth <= 760, base = mob ? .6 : 1;
+    const mob = innerWidth <= 760, hb = HB * (mob ? .6 : 1), gapK = mob ? .6 : 1;
     const avail = Math.max(60, st.stage.clientWidth - 12), maxH = st.stage.clientHeight - (mob ? 18 : 32) - 8;
-    const ov = j => (st.cfg.ov[j - 1] || 0) * base;
-    const hs = st.imgs.map(im => Math.min(im.B / im.P[0] * base, maxH));
+    // 이미지별 배율: 병 = hb, 세트는 상자 ≤ hb×1.05
+    const sc = st.imgs.map(im => { const M = im.M || { bt: im.el.naturalHeight || 1, bx: 0 }; return Math.min(hb / M.bt, M.bx ? hb * 1.05 / M.bx : Infinity, maxH / (M.bx || M.bt)); });
     let tot = 0;
-    st.imgs.forEach((im, j) => { const e = im.el; tot += hs[j] * (e.naturalWidth && e.naturalHeight ? e.naturalWidth / e.naturalHeight : .4) * (1 - (im.P[2] || 0) - (im.P[3] || 0)) + (j ? ov(j) : 0); });
+    st.imgs.forEach((im, j) => { const M = im.M; tot += M ? (M.r - M.l) * sc[j] : 100; if (j) tot += (st.cfg.gap[j - 1] || 0) * gapK; });
     const f = Math.min(1, avail / Math.max(1, tot));
     st.imgs.forEach((im, j) => {
-      let hh = Math.floor(hs[j] * f);
-      if (im.el.naturalHeight) hh = Math.min(hh, Math.floor(im.el.naturalHeight / 2)); // 표시 크기 × 2 ≤ 원본
-      im.el.style.height = hh + 'px';
-      const w = hh * (im.el.naturalWidth && im.el.naturalHeight ? im.el.naturalWidth / im.el.naturalHeight : .4);
-      im.ph.style.marginLeft = ((j ? ov(j) * f : 0) - (im.P[2] || 0) * w).toFixed(1) + 'px'; // 투명 여백만큼 당겨 실제 상품끼리 붙임
-      im.ph.style.marginRight = (-(im.P[3] || 0) * w).toFixed(1) + 'px';
-      im.ph.style.marginBottom = (-im.P[1] * hh).toFixed(1) + 'px';
+      const M = im.M; if (!M) return;
+      let k = sc[j] * f;
+      k = Math.min(k, .5); // 표시 크기 × 2 ≤ 원본
+      im.el.style.height = (M.H * k).toFixed(2) + 'px';          // 원본 비율 유지(width: auto)
+      im.ph.style.marginLeft = ((j ? (st.cfg.gap[j - 1] || 0) * gapK * f : 0) - M.l * k).toFixed(2) + 'px';
+      im.ph.style.marginRight = (-(M.W - M.r) * k).toFixed(2) + 'px';
+      im.ph.style.marginBottom = (-(M.H - M.b) * k).toFixed(2) + 'px'; // 내용 바닥을 같은 선에
     });
   }
 
