@@ -238,9 +238,6 @@ footer b { color: #FFFFFF; }
 .hx-ph { position: relative; flex: none; transform: rotate(var(--r, 0deg)); transform-origin: 50% 100%; }
 .hx-rise, .hx-fl { position: relative; }
 .hx-img { display: block; height: 300px; width: auto; max-width: none; -webkit-user-drag: none; user-select: none; filter: drop-shadow(0 18px 16px rgba(40, 24, 10, .26)); }
-.hx-sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .62) 50%, rgba(255, 255, 255, 0) 60%) 100% 0 / 300% 100% no-repeat;
-  -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }
 
 /* 입장 애니메이션: 슬라이드가 활성화될 때마다 .play 재부여로 다시 재생 */
 .hero.hx-on .slide:not(.play) .hx-e,
@@ -248,7 +245,6 @@ footer b { color: #FFFFFF; }
 .hero.hx-on .slide.play .hx-e { animation: hxUp .8s var(--hx-ease) var(--d, 0ms) both; }
 .hero.hx-on .slide.play .hx-rise { animation: hxRise 1.05s cubic-bezier(.25, .8, .3, 1) var(--d, 0ms) both; }
 .hero.hx-on .slide.play .hx-fl { animation: hxFloat var(--fd, 3.4s) ease-in-out var(--fo, 0s) infinite; }
-.hero.hx-on .slide.play .hx-sheen { animation: hxSweep 1.3s ease-in-out var(--sd, 1s) both; }
 .hero.hx-on .slide.play .hx-bg { animation: hxZoom .85s cubic-bezier(.2, .7, .2, 1) both; }
 .hero.hx-on .slide .in { transition: transform .7s var(--hx-ease), opacity .7s ease; }
 .hero.hx-on .slide:not(.is-active) .in { transform: scale(.94); opacity: .4; }
@@ -258,7 +254,6 @@ footer b { color: #FFFFFF; }
 @keyframes hxUp { from { opacity: 0; transform: translateY(26px); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes hxRise { 0% { opacity: 0; transform: translateY(130px); } 50% { opacity: 1; } 58% { transform: translateY(-12px); } 76% { transform: translateY(4px); } 90% { transform: translateY(-1.5px); } 100% { opacity: 1; transform: none; } }
 @keyframes hxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-@keyframes hxSweep { 0% { opacity: 1; background-position: 100% 0; } 100% { opacity: 1; background-position: 0% 0; } }
 @keyframes hxZoom { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes hxFlow { 0% { transform: translate3d(-3%, -2%, 0) scale(1.02); } 100% { transform: translate3d(3%, 2%, 0) scale(1.06); } }
 @keyframes hxSpin { to { transform: rotate(360deg); } }
@@ -297,7 +292,7 @@ footer b { color: #FFFFFF; }
 .s-b2b .hx-rays { inset: 0; background: repeating-conic-gradient(from 196deg at 88% -12%, rgba(255, 252, 240, 0) 0deg 5deg, rgba(255, 250, 232, .5) 5deg 7deg, rgba(255, 252, 240, 0) 7deg 12deg); -webkit-mask: linear-gradient(200deg, #000 10%, transparent 70%); mask: linear-gradient(200deg, #000 10%, transparent 70%); animation: hxRays 7s ease-in-out infinite alternate; }
 @keyframes hxRays { from { opacity: .45; } to { opacity: 1; } }
 .s-b2b .hx-glow { left: 50%; bottom: 0; width: 760px; height: 420px; margin-left: -380px; background: radial-gradient(closest-side, rgba(255, 240, 205, .9), rgba(255, 228, 170, .35) 55%, rgba(255, 228, 170, 0)); }
-.s-b2b .hx-img { filter: drop-shadow(0 18px 14px rgba(90, 60, 20, .24)) saturate(1.04); }
+.s-b2b .hx-img { filter: drop-shadow(0 18px 14px rgba(90, 60, 20, .24)) }
 
 /* 2 · gift 크리스마스 */
 .s-gift { background: #071317; }
@@ -339,15 +334,13 @@ footer b { color: #FFFFFF; }
 .hero.hx-on .slide.play .hx-beam, .hero.hx-on .slide.play .hx-pool { animation: hxFlicker 1.7s linear .15s both, hxBreath 5s ease-in-out 1.9s infinite; }
 @keyframes hxFlicker { 0% { opacity: 0; } 6% { opacity: .8; } 9% { opacity: .05; } 14% { opacity: .9; } 17% { opacity: .15; } 24% { opacity: .65; } 27% { opacity: .1; } 40%, 100% { opacity: 1; } }
 @keyframes hxBreath { 0%, 100% { opacity: 1; } 50% { opacity: .84; } }
-.s-premium .hx-img { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .55)) brightness(1.06) contrast(1.04); -webkit-box-reflect: below 1px linear-gradient(transparent 80%, rgba(255, 255, 255, .14)); }
-.hero.hx-on .s-premium.play .hx-img { animation: hxLit 1.7s linear .15s both; }
-@keyframes hxLit { 0% { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .55)) brightness(.86) contrast(1); } 6% { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .55)) brightness(1.02) contrast(1.03); } 9% { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .55)) brightness(.87) contrast(1); } 14% { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .55)) brightness(1.04) contrast(1.03); } 17% { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .55)) brightness(.9) contrast(1); } 40%, 100% { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .55)) brightness(1.06) contrast(1.04); } }
+.s-premium .hx-img { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .55)); }
 
 /* 4 · deal 밝은 골드 */
 .s-deal .hx-grad { background: radial-gradient(ellipse 55% 70% at 72% 55%, rgba(255, 248, 222, .95), rgba(255, 240, 200, 0) 70%), radial-gradient(ellipse 40% 50% at 10% 10%, rgba(255, 226, 150, .6), rgba(255, 226, 150, 0) 70%), linear-gradient(100deg, #F6E5C1 0%, #EDD39C 55%, #E4C283 100%); animation: hxFlow 15s ease-in-out infinite alternate; }
 .hx-sunglow { left: 50%; top: 50%; width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 252, 236, .95), rgba(255, 236, 180, .4) 50%, rgba(255, 236, 180, 0)); }
 .hx-sun { left: 50%; top: 50%; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .6) 0deg 5deg, rgba(255, 255, 255, 0) 5deg 15deg); -webkit-mask: radial-gradient(closest-side, #000 14%, rgba(0, 0, 0, .5) 42%, transparent 72%); mask: radial-gradient(closest-side, #000 14%, rgba(0, 0, 0, .5) 42%, transparent 72%); animation: hxSpin 40s linear infinite; }
-.s-deal .hx-img { filter: drop-shadow(0 18px 14px rgba(110, 70, 10, .28)) saturate(1.05); }
+.s-deal .hx-img { filter: drop-shadow(0 18px 14px rgba(110, 70, 10, .28)) }
 
 /* 5 · whisky 딥 틸·호박색 */
 .s-whisky .hx-grad { background: radial-gradient(ellipse 50% 60% at 74% 62%, rgba(214, 134, 58, .38), rgba(214, 134, 58, 0) 72%), radial-gradient(ellipse 50% 60% at 10% 10%, rgba(30, 92, 90, .5), rgba(30, 92, 90, 0) 72%), linear-gradient(115deg, #0e2425 0%, #163533 46%, #26291c 100%); animation: hxFlow 17s ease-in-out infinite alternate; }
@@ -356,7 +349,7 @@ footer b { color: #FFFFFF; }
 .hx-caus i { position: absolute; top: 0; bottom: 0; left: -170px; right: 0; background: repeating-linear-gradient(115deg, rgba(190, 240, 255, 0) 0 60px, rgba(190, 240, 255, .055) 76px, rgba(190, 240, 255, 0) 92px 150px); animation: hxCaus 12s linear infinite; }
 @keyframes hxCaus { to { transform: translateX(165.6px); } }
 .hx-amber { left: 50%; bottom: 0; width: 720px; height: 460px; margin-left: -360px; background: radial-gradient(closest-side, rgba(232, 150, 64, .45), rgba(232, 150, 64, .14) 55%, rgba(232, 150, 64, 0)); }
-.s-whisky .hx-img { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .5)) saturate(1.06); -webkit-box-reflect: below 1px linear-gradient(transparent 80%, rgba(255, 255, 255, .12)); }
+.s-whisky .hx-img { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .5)); }
 
 @media (max-width: 760px) {
   .hx-stage { height: 260px; }
@@ -558,7 +551,7 @@ const HX = (() => {
     copy += `<div class="ctas"><a href="#" class="btn lg hx-cta hx-e" style="--d:${t}ms" data-todo="${esc(b.todo)}">${esc(b.cta)}</a><a href="#" class="btn lg ghost hx-e" style="--d:${t + STEP}ms" data-todo="${esc(b.todo2)}">${esc(b.cta2)}</a></div>`;
     const photos = b.items.map((p, j) => {
       const dl = 250 + j * 140;
-      return `<div class="hx-ph" style="--r:${cfg.R[j] || 0}deg;z-index:${cfg.z[j] || 1}" data-b="${cfg.B[j] || 340}" data-p="${(cfg.P[j] || [1, 0]).join(',')}"><div class="hx-rise" style="--d:${dl}ms"><div class="hx-fl" style="--fd:${(3.2 + (j % 3) * .3).toFixed(1)}s;--fo:${(-j * .9).toFixed(1)}s"><img class="hx-img" src="${p.img}" alt="${esc(p.name)}" draggable="false"><i class="hx-sheen" style="--m:url('${p.img}');--sd:${dl + 900}ms"></i></div></div></div>`;
+      return `<div class="hx-ph" style="--r:${cfg.R[j] || 0}deg;z-index:${cfg.z[j] || 1}" data-b="${cfg.B[j] || 340}" data-p="${(cfg.P[j] || [1, 0]).join(',')}"><div class="hx-rise" style="--d:${dl}ms"><div class="hx-fl" style="--fd:${(3.2 + (j % 3) * .3).toFixed(1)}s;--fo:${(-j * .9).toFixed(1)}s"><img class="hx-img" src="${p.img}" alt="${esc(p.name)}" draggable="false"></div></div></div>`;
     }).join('');
     return `
     <div class="slide s-${esc(b.key)}${DARK.has(b.key) ? ' dark' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${d.banners.length}" data-kpi="${kpiAt}">
