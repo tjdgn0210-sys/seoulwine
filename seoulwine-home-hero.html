@@ -892,7 +892,7 @@ const HX = (() => {
 
   function layout() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    par.on = !reduce && innerWidth > 760 && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    par.on = false; // 마우스 패럴랙스 사용 안 함
     if (!par.on) S.forEach(resetPar);
     S.forEach(st => { fitPhotos(st); measure(st); if (st.bfx) st.bfx.reset(); });
     const prev = slidesEl.style.scrollBehavior;
@@ -1011,7 +1011,6 @@ const HX = (() => {
     hero.addEventListener('mouseenter', () => hover = true);
     hero.addEventListener('mouseleave', () => { hover = false; par.tx = par.ty = 0; });
     hero.addEventListener('focusin', () => hover = true); hero.addEventListener('focusout', () => hover = false);
-    hero.addEventListener('pointermove', onPointer, { passive: true });
     addEventListener('resize', () => {
       // 리사이즈 중 브라우저가 스크롤 위치를 바꿔도 현재 슬라이드를 유지
       if (lockTo < 0) lockTo = active;
