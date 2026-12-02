@@ -36,15 +36,9 @@ button { font: inherit; cursor: pointer; }
 h1, h2, h3 { text-wrap: balance; margin: 0; }
 p { margin: 0; }
 
-/* proto ribbon */
-.proto { background: var(--surface-2); color: var(--body); font-size: 12px; }
-.proto .in { display: flex; justify-content: space-between; gap: 12px; padding-block: 6px; flex-wrap: wrap; }
-.proto b { color: var(--wine); }
 
 /* header */
 .hd { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: #FFFFFF; border-bottom: 1px solid var(--line); }
-.notice { background: var(--ink); color: #E9DFD8; font-size: 13px; text-align: center; padding: 7px 16px; }
-.notice b { color: #FFFFFF; }
 .hd .in { display: flex; align-items: center; gap: 40px; height: 72px; }
 .logo { display: flex; align-items: center; flex: none; }
 .logo img { height: 26px; width: auto; display: block; }
@@ -479,10 +473,8 @@ footer b { color: #FFFFFF; }
 }
 </style>
 
-<div class="proto"><div class="in"><span><b>검토용 시안</b> · 홈(010)과 상품 상세(103)가 동작합니다. 상품을 누르면 상세로 이동, 목록·견적 화면은 다음 단계에서 제작</span><span>상품·가격은 2026.11 서울와인 사이트 기준</span></div></div>
 
 <header class="hd">
-  <div class="notice">기업·행사 대량구매 <b>견적 문의 02-511-3009</b> · 압구정 매장 주 7일 운영</div>
   <div class="in">
     <a class="logo" href="#" data-todo="홈"><img src="img/logo.png" alt="서울와인 Seoul Wine" width="778" height="160"></a>
     <nav class="gnb" aria-label="주 메뉴">
