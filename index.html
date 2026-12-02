@@ -431,9 +431,12 @@ footer b { color: #FFFFFF; }
 /* 데스크톱 배치: [문구 + 사진] 묶음을 화면 가운데로, 좌우 여백 같게 · 사진 바닥선 = 버튼 아래선(모든 배너 같은 높이) */
 @media (min-width: 761px) {
   .hx .slide { display: flex; flex-direction: column; }
-  .hx .slide .in { flex: 1 0 auto; width: 100%; display: flex; justify-content: center; align-items: flex-end; gap: 64px; }
-  .hx .slide .in { padding-inline: clamp(16px, calc(88px - (100vw - 1280px) / 2), 80px); } /* 좌우 화살표와 겹치지 않게 */
+  /* 배치 통일 규칙: 글자 묶음은 왼쪽 화살표 안쪽 40px에서 시작, 와인 묶음은 오른쪽 화살표 안쪽 40px에서 끝(양쪽 여백 같음).
+     화살표 위치 = max(20px, (화면폭 - 1280px)/2 - 116px), 화살표 폭 52px → 안쪽 여백 = 화살표 위치 + 52 + 40 */
+  .hx .slide .in { flex: 1 0 auto; width: 100%; max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px;
+    padding-inline: calc(max(20px, (100% - 1280px) / 2 - 116px) + 92px); }
   .hx-copy { flex: 0 0 auto; width: min(560px, 52%); }
+  .hx-copy .lead { max-width: 27em; } /* 설명 글: 길면 단어 단위로 2줄 */
   .hx-stage { flex: 0 0 auto; }
   .hx-grp, .s-gift .hx-grp { bottom: 72px; }
   .hx-pool { bottom: 50px; }
