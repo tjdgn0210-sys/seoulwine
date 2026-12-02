@@ -435,7 +435,9 @@ footer b { color: #FFFFFF; }
      글자 시작점 = 왼쪽 화살표 끝 + 60px, 와인 묶음(아치·트리 등 장식 포함) 오른쪽 끝 = 오른쪽 화살표 앞 60px.
      좁은 화면에서는 와인 묶음이 먼저 작아짐(JS fitPhotos) */
   .hx .slide .in { flex: 1 0 auto; width: 100%; max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 72px;
-    padding-inline: calc(max(20px, (100% - 1280px) / 2 - 116px) + 112px); }
+    padding-inline: max(calc(max(20px, (100% - 1280px) / 2 - 116px) + 132px), calc((100% - 1120px) / 2)); }
+  /* 덩어리(글자+와인) 폭 = 최대 1120px로 고정, 두 화살표 사이 가운데. 화살표 안쪽 최소 80px(화살표 폭 52 + 80 = 132).
+     글자 시작선 = 덩어리 왼쪽 끝(5개 배너 동일), 와인 묶음 = 덩어리 오른쪽 끝, 사이 간격 72px. 좁으면 와인부터 작아짐 */
   .s-premium .hx-shafts { left: -70px; right: -70px; width: auto; margin-left: 0; }
   .hx-copy { flex: 0 0 auto; width: min(560px, 52%); }
   .hx-copy .lead { max-width: 27em; } /* 설명 글: 길면 단어 단위로 2줄 */
