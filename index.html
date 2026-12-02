@@ -57,7 +57,7 @@ p { margin: 0; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
 .slides::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-.slide .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; padding-block: 130px 106px; min-height: 700px; } /* 히어로 높이 700px: 문구·와인 묶음이 세로 가운데(하단 진행바 공간 감안) */
+.slide .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; padding-block: 90px 66px; min-height: 620px; } /* 히어로 높이 620px: 문구·와인 묶음이 세로 가운데(하단 진행바 공간 감안) */
 .s-b2b { background: linear-gradient(100deg, #F6F1EA 0%, #EDE3D6 100%); }
 .s-gift { background: linear-gradient(100deg, #7A2435 0%, #5A1A28 100%); }
 .s-premium { background: linear-gradient(100deg, #2A1F22 0%, #3E2E33 100%); }
@@ -266,12 +266,9 @@ footer b { color: #FFFFFF; }
 .hero.hx-on .slide.play .hx-pulse { animation: hxShim 1.2s ease-in-out calc(var(--d, 0ms) + .7s) 1 both, hxBeat 1.6s ease-in-out calc(var(--d, 0ms) + .7s) 2; }
 @keyframes hxBeat { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(214, 150, 40, 0)); } 45% { transform: scale(1.08); filter: drop-shadow(0 0 10px rgba(214, 150, 40, .55)); } }
 
-/* 주 버튼: 맥동 글로우 + hover 빛 훑기 */
+/* 주 버튼: 맥동 글로우 */
 .hx .btn.hx-cta { position: relative; overflow: hidden; isolation: isolate; --glow: 140, 43, 62; }
 .hx .slide.dark .btn.hx-cta { --glow: 226, 186, 112; }
-.hx .btn.hx-cta::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: -60%; width: 45%; pointer-events: none;
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .6), rgba(255, 255, 255, 0)); transform: translateX(0) skewX(-20deg); }
-.hx .btn.hx-cta:hover::after, .hx .btn.hx-cta:focus-visible::after { transform: translateX(430%) skewX(-20deg); transition: transform .75s ease; }
 .hx .btn.hx-cta { box-shadow: 0 6px 18px rgba(var(--glow), .25); }
 .hero.hx-on .slide.play .btn.hx-cta { animation: hxUp .8s var(--hx-ease) var(--d, 0ms) both, hxGlow 2.4s ease-in-out calc(var(--d, 0ms) + .9s) infinite; }
 @keyframes hxGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--glow), .5), 0 6px 18px rgba(var(--glow), .25); } 60% { box-shadow: 0 0 0 12px rgba(var(--glow), 0), 0 8px 28px rgba(var(--glow), .5); } }
@@ -439,8 +436,8 @@ footer b { color: #FFFFFF; }
   .hx-stage { flex: 0 0 auto; }
   .hx-grp, .s-gift .hx-grp { bottom: 72px; }
   .hx-pool { bottom: 50px; }
-  .hx .ctl { bottom: 52px; }
-  .hx-tree { bottom: 178px; } /* 트리 화분 바닥 = 와인 바닥선(배너 아래에서 178px). 배경층이 16px 넓어서 178 = 178 + 16 - 화분 아래 여백 16 */ /* 700px 높이: 진행바를 와인·버튼 묶음 가까이 */
+  .hx .ctl { bottom: 28px; }
+  .hx-tree { bottom: 138px; } /* 트리 화분 바닥 = 와인 바닥선(620px 배너에서 아래로부터 138px) */
 }
 
 @media (max-width: 760px) {
@@ -469,7 +466,7 @@ footer b { color: #FFFFFF; }
   .hx .ctl .hx-tabs button, .hx .ctl .hx-tabs button[aria-current="true"] { flex: 1; width: auto; min-width: 0; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero.hx *, .hero.hx *::after { animation: none !important; }
+  .hero.hx * { animation: none !important; }
   .hero.hx .slides { scroll-behavior: auto; }
 }
 </style>
@@ -595,7 +592,7 @@ const HX = (() => {
     premium: { kw: ['그랑크뤼', '프레스티지'], gap: [-8, -6], z: [1, 2, 3], M: [m(2656, 2956, 105, 1900, 2990, 2000, 3000), m(3000, 0, 2, 932, 3000, 932, 3000), m(2168, 0, 100, 622, 2168, 724, 2172)] },
     gift: { kw: [], gap: [12, 12], z: [1, 2, 3], M: [m(1978, 2134, 404, 1616, 2400, 1792, 2400), m(2288, 0, 497, 1354, 2379, 1792, 2400), m(2220, 0, 478, 1314, 2400, 1792, 2400)] },
     deal: { kw: [], gap: [8, 8], z: [1, 2, 3], M: [] },
-    event: { kw: ['수량', '예산'], gap: [26], z: [1, 2], M: [m(700, 817, 29, 871, 854, 900, 900), m(760, 888, 115, 785, 894, 900, 900)] }
+    event: { kw: ['수량', '예산'], gap: [26], z: [1, 2], M: [m(700, 846, 6, 893, 863, 900, 900), m(760, 888, 115, 785, 894, 900, 900)] }
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -1228,7 +1225,7 @@ const BANNERS = [
     items: [{ name: '글렌피딕 18년 Glenfiddich 18 Years Old', img: 'img/w_glenfiddich18.png' }, { name: "발렌타인 21년 Ballantine's 21 Years Old", img: 'img/w_ballantines21.png' }, { name: '맥캘란 12년 쉐리 오크 The Macallan 12 Sherry Oak', img: 'img/w_macallan12.png' }] },
   { key: 'event', eyebrow: '기업 선물 · 행사 · 웨딩', title: '행사 와인,<br>수량과 예산만 알려주세요',
     lead: '2,000여 종 셀렉션에서 담당자가 용도에 맞는 추천 리스트와 견적서를 보내드립니다.', cta: '견적 요청하기 →', todo: '견적 요청(502)', cta2: '선물세트 보기', todo2: '선물세트(302)',
-    items: [{ name: '아트 인 더 글라스 와인 선물세트 Art in the Glass Gift Set', img: 'img/e_giftset_art.webp' }, { name: '프랑수아 마르트노 샤블리·피노 누아 2본 선물세트 Francois Martenot Gift Set', img: 'img/e_giftset_duo.webp' }] }
+    items: [{ name: '아트 인 더 글라스 와인 선물세트 Art in the Glass Gift Set', img: 'img/e_giftset_art_open.webp' }, { name: '프랑수아 마르트노 샤블리·피노 누아 2본 선물세트 Francois Martenot Gift Set', img: 'img/e_giftset_duo.webp' }] }
 ];
 
 fetch('data.json').then(r => r.json()).then(d => {
