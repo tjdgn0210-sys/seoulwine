@@ -63,7 +63,7 @@ p { margin: 0; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
 .slides::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-.slide .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; padding-block: 80px 56px; min-height: 600px; } /* 히어로 높이 600px: 문구·와인 묶음이 세로 가운데(하단 진행바 공간 감안) */
+.slide .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; padding-block: 130px 106px; min-height: 700px; } /* 히어로 높이 700px: 문구·와인 묶음이 세로 가운데(하단 진행바 공간 감안) */
 .s-b2b { background: linear-gradient(100deg, #F6F1EA 0%, #EDE3D6 100%); }
 .s-gift { background: linear-gradient(100deg, #7A2435 0%, #5A1A28 100%); }
 .s-premium { background: linear-gradient(100deg, #2A1F22 0%, #3E2E33 100%); }
@@ -445,6 +445,7 @@ footer b { color: #FFFFFF; }
   .hx-stage { flex: 0 0 auto; }
   .hx-grp, .s-gift .hx-grp { bottom: 72px; }
   .hx-pool { bottom: 50px; }
+  .hx .ctl { bottom: 52px; } /* 700px 높이: 진행바를 와인·버튼 묶음 가까이 */
 }
 
 @media (max-width: 760px) {
