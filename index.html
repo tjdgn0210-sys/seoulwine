@@ -545,7 +545,8 @@ const HX = (() => {
   const rnd = (a, b) => a + Math.random() * (b - a);
   const TAU = Math.PI * 2;
   let hero, slidesEl, dotsEl, countEl, pauseBtn, S = [], n = 0, active = -1, dpr = 1;
-  let playing = !reduce, hover = false, elapsed = 0, heroVisible = true, last = 0;
+  let playing = !reduce, heroVisible = true, last = 0;
+  let barAnim = null; // 진행바 애니메이션 = 자동 넘김의 유일한 시간 기준(다 차는 순간 다음 배너로)
   let resizeTimer = 0, track, W = 1, tpos = 1, busy = false, busyT = 0, queued = null, cloneHead = null, cloneTail = null;
   let drag = null, dragging = false, suppressClick = false;
   const SPEED = 750;
@@ -966,15 +967,33 @@ const HX = (() => {
     clearTimeout(busyT); busyT = setTimeout(settle, SPEED + 200); // transitionend 누락 대비
   }
   function mark() {
-    [...dotsEl.children].forEach((b, j) => { b.setAttribute('aria-current', String(j === active)); b.setAttribute('aria-selected', String(j === active)); if (j !== active) b.firstChild.style.transform = 'scaleX(0)'; });
+    [...dotsEl.children].forEach((b, j) => { b.setAttribute('aria-current', String(j === active)); b.setAttribute('aria-selected', String(j === active)); });
     countEl.textContent = `${active + 1} / ${n}`;
   }
   const ICON = { prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>',
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg>', play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5l9 5.5-9 5.5z" class="f"/></svg>' };
+  // 현재 배너 바만 0→100% 일정한 속도(linear)로 채움. 끝나는 순간(onfinish) 다음 배너로 넘김
+  function startBar() {
+    if (barAnim) { barAnim.onfinish = null; barAnim.cancel(); }
+    [...dotsEl.children].forEach(b => { b.firstChild.style.transform = 'scaleX(0)'; });
+    const fill = dotsEl.children[active] && dotsEl.children[active].firstChild;
+    if (!fill) return;
+    barAnim = fill.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DUR, easing: 'linear', fill: 'forwards' });
+    barAnim.onfinish = () => go(active + 1, 1);
+    applyRun();
+  }
+  // 재생 조건: 재생 상태 + 끌기 중 아님 + 탭이 보이는 중. 멈추면 그 자리에서 정지, 다시 재생하면 이어서
+  function applyRun() {
+    if (!barAnim || barAnim.playState === 'finished') return;
+    const run = playing && !dragging && !document.hidden;
+    if (run && barAnim.playState !== 'running') barAnim.play();
+    else if (!run && barAnim.playState === 'running') barAnim.pause();
+  }
   function sync() {
     pauseBtn.innerHTML = playing ? ICON.pause : ICON.play;
     pauseBtn.setAttribute('aria-label', playing ? '자동 넘김 멈춤' : '자동 넘김 시작');
     hero.classList.toggle('hx-paused', !playing);
+    applyRun();
   }
   function leave(st) {
     st.timers.forEach(clearTimeout); st.timers = [];
@@ -992,7 +1011,7 @@ const HX = (() => {
   }
   function setActive(i) {
     if (i === active) return;
-    const prev = active; active = i; elapsed = 0;
+    const prev = active; active = i;
     S.forEach((st, j) => st.el.classList.toggle('is-active', j === i));
     if (prev >= 0) {
       const ps = S[prev]; leave(ps);
@@ -1005,6 +1024,7 @@ const HX = (() => {
     enter(st);
     hero.dataset.tone = st.dark ? 'dark' : 'light';
     mark();
+    startBar();
   }
 
   /* ---------- 드래그·스와이프(pointer) ---------- */
@@ -1017,7 +1037,7 @@ const HX = (() => {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.on) {
       if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 10) drag = null; return; }
-      drag.on = true; dragging = true; hero.classList.add('hx-drag');
+      drag.on = true; dragging = true; hero.classList.add('hx-drag'); applyRun();
       try { slidesEl.setPointerCapture(e.pointerId); } catch (_) {}
     }
     const now = performance.now();
@@ -1030,7 +1050,7 @@ const HX = (() => {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag; drag = null;
     if (!d.on) return;
-    dragging = false; hero.classList.remove('hx-drag');
+    dragging = false; hero.classList.remove('hx-drag'); applyRun();
     suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
     const far = Math.abs(d.dx) >= W * .15, flick = Math.abs(d.v) > .5 && Math.abs(d.dx) > 20;
     if (e.type !== 'pointercancel' && (far || flick)) go(active + (d.dx < 0 ? 1 : -1), d.dx < 0 ? 1 : -1);
@@ -1040,9 +1060,6 @@ const HX = (() => {
   function tick(now) {
     const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
     const t = now / 1000;
-    if (playing && !hover && !dragging && !document.hidden) { elapsed += dt * 1000; if (elapsed >= DUR && !busy) go(active + 1, 1); }
-    const bar = dotsEl.children[active];
-    if (bar) bar.firstChild.style.transform = `scaleX(${Math.min(1, elapsed / DUR).toFixed(4)})`;
     for (let i = counters.length - 1; i >= 0; i--) {
       const c = counters[i], p = Math.min(1, Math.max(0, (now - c.start) / c.dur));
       c.el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * c.to).toLocaleString('ko-KR');
@@ -1090,9 +1107,7 @@ const HX = (() => {
     slidesEl.addEventListener('click', e => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
     slidesEl.addEventListener('dragstart', e => e.preventDefault());
     pauseBtn.onclick = () => { playing = !playing; sync(); };
-    hero.addEventListener('mouseenter', () => hover = true);
-    hero.addEventListener('mouseleave', () => { hover = false; });
-    hero.addEventListener('focusin', () => hover = true); hero.addEventListener('focusout', () => hover = false);
+    document.addEventListener('visibilitychange', applyRun); // 다른 탭: 멈춤 → 돌아오면 이어서
     addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(layout, 120); });
     if ('IntersectionObserver' in window) { const heroIO = new IntersectionObserver(es => { heroVisible = es[es.length - 1].isIntersecting; }); heroIO.observe(hero); }
     tpos = 1;
