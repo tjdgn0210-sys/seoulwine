@@ -68,7 +68,8 @@ p { margin: 0; }
 .s-gift { background: linear-gradient(100deg, #7A2435 0%, #5A1A28 100%); }
 .s-premium { background: linear-gradient(100deg, #2A1F22 0%, #3E2E33 100%); }
 .s-deal { background: linear-gradient(100deg, #F4E7CF 0%, #EAD6B0 100%); }
-.s-whisky { background: linear-gradient(100deg, #1F2A2A 0%, #2E3B39 100%); }
+.s-whisky { background: linear-gradient(100deg, #14100D 0%, #241B15 100%); }
+.s-event { background: linear-gradient(100deg, #ECEEEF 0%, #D2D7DB 100%); }
 .slide.dark h1 { color: #FFFFFF; }
 .slide.dark .lead { color: var(--deep-text); }
 .slide.dark .eyebrow { color: var(--gold); }
@@ -291,17 +292,16 @@ footer b { color: #FFFFFF; }
 /* 배너 탭 바: 위쪽 2px 진행 바 + 번호 + 짧은 제목. 밝은·어두운 배너에 맞춰 색 전환 */
 .hero.hx { --c-ink: #1E1B1C; --c-line: rgba(30, 27, 28, .16); --c-fill: var(--wine); --c-stop: rgba(30, 27, 28, .42); --c-glass: rgba(255, 255, 255, .62); --c-bd: rgba(30, 27, 28, .12); }
 .hero.hx[data-tone="dark"] { --c-ink: #FBF6EE; --c-line: rgba(255, 255, 255, .2); --c-fill: var(--gold); --c-stop: rgba(255, 255, 255, .5); --c-glass: rgba(20, 14, 16, .32); --c-bd: rgba(255, 255, 255, .26); }
-.hx .ctl .in { align-items: flex-end; gap: 14px; }
-.hx-tabs { display: flex; gap: 8px; pointer-events: auto; }
-.hx .ctl .hx-tabs button { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 94px; min-height: 44px; height: auto; padding: 12px 0 2px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--c-ink); opacity: .5; text-align: left; font-family: var(--font); transition: opacity .25s ease, color .3s; }
-.hx .ctl .hx-tabs button::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 1px; background: var(--c-line); transition: background-color .3s; }
-.hx .ctl .hx-tabs button i { position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 1px; background: var(--c-fill); transform: scaleX(0); transform-origin: 0 50%; transition: background-color .3s; }
-.hx .ctl .hx-tabs button .no { font-size: 12px; font-weight: 700; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
-.hx .ctl .hx-tabs button .tt { font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.hx .ctl .hx-tabs button:hover { opacity: .85; }
-.hx .ctl .hx-tabs button[aria-current="true"] { opacity: 1; }
+.hx .ctl .in { justify-content: center; align-items: center; gap: 14px; }
+.hx-tabs { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
+.hx .ctl .hx-tabs button { position: relative; display: block; width: 44px; height: 28px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; opacity: .6; transition: opacity .25s ease, width .35s ease; }
+.hx .ctl .hx-tabs button::before, .hx .ctl .hx-tabs button i { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; }
+.hx .ctl .hx-tabs button::before { background: var(--c-line); transition: background-color .3s; }
+.hx .ctl .hx-tabs button i { background: var(--c-fill); transform: scaleX(0); transform-origin: 0 50%; transition: background-color .3s; }
+.hx .ctl .hx-tabs button:hover { opacity: .9; }
+.hx .ctl .hx-tabs button[aria-current="true"] { opacity: 1; width: 64px; }
 .hero.hx-paused .ctl .hx-tabs button i { background: var(--c-stop); }
-.hx .ctl .hx-pause { pointer-events: auto; width: 40px; height: 40px; margin-left: 4px; border-radius: 50%; padding: 0; background: var(--c-glass); color: var(--c-ink); border: 1px solid var(--c-bd); box-shadow: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .25s, color .3s, border-color .3s; }
+.hx .ctl .hx-pause { pointer-events: auto; width: 34px; height: 34px; margin-left: 6px; border-radius: 50%; padding: 0; background: var(--c-glass); color: var(--c-ink); border: 1px solid var(--c-bd); box-shadow: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .25s, color .3s, border-color .3s; }
 .hx .ctl button svg, .hx-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hx .ctl button svg .f { fill: currentColor; stroke: none; }
 .hx .ctl :focus-visible, .hx-arrow:focus-visible { outline: 2px solid var(--c-fill); outline-offset: 3px; }
@@ -326,7 +326,6 @@ footer b { color: #FFFFFF; }
 /* 2 · gift 크리스마스 */
 .s-gift { background: #071317; }
 .s-gift .hx-grad { background: radial-gradient(ellipse 55% 50% at 80% 100%, rgba(150, 18, 38, .6), rgba(150, 18, 38, 0) 72%), radial-gradient(ellipse 45% 55% at 8% 0%, rgba(22, 96, 66, .55), rgba(22, 96, 66, 0) 72%), radial-gradient(ellipse 35% 35% at 62% 22%, rgba(214, 170, 82, .16), rgba(214, 170, 82, 0) 72%), linear-gradient(180deg, #06111a 0%, #0a1f1c 46%, #2c0a15 100%); animation: hxFlow 18s ease-in-out infinite alternate; }
-.s-gift .hx-grp { bottom: 14px; }
 .hx-tree { right: max(4px, calc((100% - 1280px) / 2 - 40px)); bottom: 34px; height: min(80%, 430px); width: auto; filter: drop-shadow(0 0 22px rgba(255, 206, 112, .3)); }
 .hx-tree .hx-tl { animation: hxTw 1.8s ease-in-out calc(var(--k) * 130ms) infinite; }
 .hx-tree .hx-tglow { transform-box: view-box; transform-origin: 110px 40px; animation: hxStarGlow 2.6s ease-in-out infinite; }
@@ -372,14 +371,27 @@ footer b { color: #FFFFFF; }
 .hx-sun { left: 50%; top: 50%; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .6) 0deg 5deg, rgba(255, 255, 255, 0) 5deg 15deg); -webkit-mask: radial-gradient(closest-side, #000 14%, rgba(0, 0, 0, .5) 42%, transparent 72%); mask: radial-gradient(closest-side, #000 14%, rgba(0, 0, 0, .5) 42%, transparent 72%); animation: hxSpin 40s linear infinite; }
 .s-deal .hx-img { filter: drop-shadow(0 18px 14px rgba(110, 70, 10, .28)) }
 
-/* 5 · whisky 딥 틸·호박색 */
-.s-whisky .hx-grad { background: radial-gradient(ellipse 50% 60% at 74% 62%, rgba(214, 134, 58, .38), rgba(214, 134, 58, 0) 72%), radial-gradient(ellipse 50% 60% at 10% 10%, rgba(30, 92, 90, .5), rgba(30, 92, 90, 0) 72%), linear-gradient(115deg, #0e2425 0%, #163533 46%, #26291c 100%); animation: hxFlow 17s ease-in-out infinite alternate; }
-.hx-oak { inset: 0; opacity: .32; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.11' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .38 0 0 0 0 .18 0 0 0 1.6 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); background-size: 640px 320px; }
-.hx-caus { inset: 0; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent 25%, #000 62%); mask: linear-gradient(90deg, transparent 25%, #000 62%); }
-.hx-caus i { position: absolute; top: 0; bottom: 0; left: -170px; right: 0; background: repeating-linear-gradient(115deg, rgba(190, 240, 255, 0) 0 60px, rgba(190, 240, 255, .055) 76px, rgba(190, 240, 255, 0) 92px 150px); animation: hxCaus 12s linear infinite; }
-@keyframes hxCaus { to { transform: translateX(165.6px); } }
-.hx-amber { left: 50%; bottom: 0; width: 720px; height: 460px; margin-left: -360px; background: radial-gradient(closest-side, rgba(232, 150, 64, .45), rgba(232, 150, 64, .14) 55%, rgba(232, 150, 64, 0)); }
+/* 4 · whisky 스피릿: 프리미엄처럼 차분한 스포트라이트(짙은 에스프레소·호박색) */
+.s-whisky .hx-grad { background: radial-gradient(ellipse 60% 60% at 72% 40%, rgba(150, 98, 44, .34), rgba(150, 98, 44, 0) 72%), radial-gradient(ellipse 50% 70% at 18% 85%, rgba(74, 48, 26, .55), rgba(74, 48, 26, 0) 72%), repeating-linear-gradient(100deg, rgba(255, 255, 255, .016) 0 2px, rgba(255, 255, 255, 0) 2px 6px), linear-gradient(100deg, #100c0a 0%, #211812 50%, #100c0a 100%); animation: hxFlow 14s ease-in-out infinite alternate; }
+.s-whisky .hx-velvet { inset: 0; background: linear-gradient(115deg, rgba(190, 136, 70, 0) 30%, rgba(196, 142, 76, .13) 45%, rgba(190, 136, 70, 0) 60%) 0 0 / 240% 100%; animation: hxVelvet 12s ease-in-out infinite alternate; }
 .s-whisky .hx-img { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .5)); }
+
+/* 5 · event 행사 와인(검정 선물세트): 차가운 펄 그레이 + 샴페인 빛 */
+.s-event .hx-grad { background: radial-gradient(ellipse 48% 60% at 78% 28%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%), radial-gradient(ellipse 50% 60% at 16% 92%, rgba(214, 192, 152, .4), rgba(214, 192, 152, 0) 70%), linear-gradient(100deg, #F1F2F3 0%, #E0E4E7 58%, #CDD3D8 100%); animation: hxFlow 16s ease-in-out infinite alternate; }
+.s-event .hx-rays { inset: 0; background: repeating-conic-gradient(from 196deg at 88% -12%, rgba(255, 255, 255, 0) 0deg 5deg, rgba(255, 255, 255, .55) 5deg 7deg, rgba(255, 255, 255, 0) 7deg 12deg); -webkit-mask: linear-gradient(200deg, #000 10%, transparent 70%); mask: linear-gradient(200deg, #000 10%, transparent 70%); animation: hxRays 7s ease-in-out infinite alternate; }
+.s-event .hx-glow { left: 50%; bottom: 0; width: 760px; height: 420px; margin-left: -380px; background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(240, 228, 204, .4) 55%, rgba(240, 228, 204, 0)); }
+.s-event .hx-img { filter: drop-shadow(0 22px 18px rgba(20, 24, 30, .26)); }
+
+/* 데스크톱 배치: [문구 + 사진] 묶음을 화면 가운데로, 좌우 여백 같게 · 사진 바닥선 = 버튼 아래선(모든 배너 같은 높이) */
+@media (min-width: 761px) {
+  .hx .slide { display: flex; flex-direction: column; }
+  .hx .slide .in { flex: 1 0 auto; width: 100%; display: flex; justify-content: center; align-items: flex-end; gap: 64px; }
+  .hx .slide .in { padding-inline: clamp(16px, calc(88px - (100vw - 1280px) / 2), 80px); } /* 좌우 화살표와 겹치지 않게 */
+  .hx-copy { flex: 0 0 auto; width: min(560px, 52%); }
+  .hx-stage { flex: 0 0 auto; }
+  .hx-grp, .s-gift .hx-grp { bottom: 72px; }
+  .hx-pool { bottom: 50px; }
+}
 
 @media (max-width: 760px) {
   .hx-stage { height: 260px; }
@@ -390,14 +402,13 @@ footer b { color: #FFFFFF; }
   .hx-sun { width: 640px; height: 640px; margin: -320px 0 0 -320px; }
   .hx-sunglow { width: 400px; height: 400px; margin: -200px 0 0 -200px; }
   .s-gift .hx-halo { width: 400px; height: 320px; margin-left: -200px; }
-  .s-b2b .hx-glow, .hx-amber { width: 420px; height: 280px; margin-left: -210px; }
+  .s-b2b .hx-glow, .s-event .hx-glow, .hx-amber { width: 420px; height: 280px; margin-left: -210px; }
   .hero.hx[data-tone] { --c-ink: #1E1B1C; --c-line: rgba(30, 27, 28, .16); --c-fill: var(--wine); --c-stop: rgba(30, 27, 28, .42); --c-glass: #FFFFFF; --c-bd: rgba(30, 27, 28, .12); }
   .hx-arrow { display: none; }
   .hx .ctl { padding-block: 10px 12px; }
   .hx .ctl .in { align-items: center; gap: 10px; }
   .hx-tabs { flex: 1; gap: 6px; }
-  .hx .ctl .hx-tabs button { flex: 1; width: auto; min-width: 0; min-height: 40px; padding-top: 12px; align-items: center; }
-  .hx .ctl .hx-tabs button .tt { display: none; }
+  .hx .ctl .hx-tabs button, .hx .ctl .hx-tabs button[aria-current="true"] { flex: 1; width: auto; min-width: 0; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero.hx *, .hero.hx *::after { animation: none !important; }
@@ -516,17 +527,19 @@ const HX = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DUR = 5000, STEP = 100, WORD = 90;
   const DARK = new Set(['gift', 'premium', 'whisky']);
+  const BASE = 72, MAXW = 680; // 데스크톱: 사진 바닥선 = 버튼 아래선(아래에서 72px), 사진 묶음 최대 폭
   // 배너별 사진 배치: H = 데스크톱 기준 높이(px, 원본 1200px의 절반 이하), R = 회전(±5° 이내), ov = 사진 간 겹침(px)
   // 배너별 배치(PPT 기준). M = 이미지 실측값(원본 px): bt 병 높이, bx 상자 높이(세트), l·r 내용 좌우 끝, b 내용 바닥, W·H 원본 크기
   // 크기 규칙: 병 표시 높이 = HB(모든 병 같음), 세트는 상자가 HB×1.05를 넘지 않게 세트 전체를 축소, 바닥선 정렬
   const HB = 340;
   const m = (bt, bx, l, r, b, W, H) => ({ bt, bx, l, r, b, W, H });
   const CFG = {
-    b2b: { kw: ['수량', '예산'], gap: [8, 8], z: [1, 2, 3], M: [m(2160, 0, 52, 673, 2165, 725, 2170), m(1900, 0, 140, 972, 2416, 1000, 2534), m(3293, 3492, 19, 2322, 3505, 2336, 3520)] },
+    b2b: { kw: [], gap: [8, 8], z: [1, 2, 3], M: [m(2160, 0, 52, 673, 2165, 725, 2170), m(1900, 0, 140, 972, 2416, 1000, 2534), m(3293, 3492, 19, 2322, 3505, 2336, 3520)] },
     whisky: { kw: [], gap: [-4, -14], z: [1, 2, 3], M: [m(1192, 1209, 221, 845, 1348, 1052, 1495), m(2047, 2172, 849, 2358, 2611, 3072, 3072), m(2783, 2813, 1383, 2736, 3566, 4096, 4096)] },
     premium: { kw: ['그랑크뤼', '프레스티지'], gap: [-8, -6], z: [1, 2, 3], M: [m(2656, 2956, 105, 1900, 2990, 2000, 3000), m(3000, 0, 2, 932, 3000, 932, 3000), m(2168, 0, 100, 622, 2168, 724, 2172)] },
     gift: { kw: [], gap: [12, 12], z: [1, 2, 3], M: [m(1978, 2134, 404, 1616, 2400, 1792, 2400), m(2288, 0, 497, 1354, 2379, 1792, 2400), m(2220, 0, 478, 1314, 2400, 1792, 2400)] },
-    deal: { kw: [], gap: [8, 8], z: [1, 2, 3], M: [] }
+    deal: { kw: [], gap: [8, 8], z: [1, 2, 3], M: [] },
+    event: { kw: ['수량', '예산'], gap: [26], z: [1, 2], M: [m(700, 817, 29, 871, 854, 900, 900), m(760, 888, 115, 785, 894, 900, 900)] }
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -565,7 +578,8 @@ const HX = (() => {
     gift: ['<div class="hx-grad"></div>' + TREE, '<div class="hx-snow"></div><svg class="hx-lights" aria-hidden="true"></svg>' + ORN('hxO1', '#e3263a', '#6e0a16') + ORN('hxO2', '#f2c14e', '#94640f') + ORN('hxO3', '#22915f', '#0a3a26'), '<div class="hx-halo"></div>'],
     premium: ['<div class="hx-grad"></div><div class="hx-velvet"></div>', '', '<div class="hx-beam"></div><div class="hx-pool"></div>'],
     deal: ['<div class="hx-grad"></div>', '', '<div class="hx-sunglow"></div><div class="hx-sun"></div>'],
-    whisky: ['<div class="hx-grad"></div><div class="hx-oak"></div><div class="hx-caus"><i></i></div>', '', '<div class="hx-amber"></div>']
+    whisky: ['<div class="hx-grad"></div><div class="hx-velvet"></div>', '', '<div class="hx-beam"></div><div class="hx-pool"></div>'],
+    event: ['<div class="hx-grad"></div><div class="hx-rays"></div>', '', '<div class="hx-glow"></div>']
   };
 
   function titleHTML(b, cfg, t0) {
@@ -582,7 +596,7 @@ const HX = (() => {
   function slideHTML(b, i, d) {
     const cfg = CFG[b.key] || CFG.b2b, bg = BG[b.key] || BG.b2b;
     let t = 0, copy = '';
-    if (b.key === 'gift') { copy += `<p class="hx-script hx-e" aria-hidden="true" style="--d:0ms">Merry Christmas</p>`; t += STEP; }
+    if (b.key === 'gift') { copy += `<p class="hx-script hx-e" aria-hidden="true" style="--d:0ms">${esc(b.script || 'Merry Christmas')}</p>`; t += STEP; }
     copy += `<p class="eyebrow hx-e" style="--d:${t}ms">${esc(b.eyebrow)}</p>`; t += STEP;
     const tt = titleHTML(b, cfg, t); t = tt.end + STEP;
     copy += `<h1>${tt.html}</h1><p class="lead hx-e" style="--d:${t}ms">${esc(b.lead)}</p>`; t += STEP;
@@ -683,14 +697,15 @@ const HX = (() => {
         }
       };
     },
-    premium(st) {
+    premium(st, amber) {
       let D = [], K = [], w = 1, h = 1, spD, spK;
       const nd = any => ({ x: rnd(0, w), y: any ? rnd(0, h) : h + 5, r: rnd(.5, 1.9), vx: rnd(-7, 7), vy: rnd(-16, -4), ph: rnd(0, TAU), tw: rnd(.8, 2.4) });
       return {
         init(W, H) {
           w = W; h = H;
           spD = sprite(6, [[0, 'rgba(255,240,200,1)'], [.35, 'rgba(240,196,110,.7)'], [1, 'rgba(240,196,110,0)']]);
-          spK = sprite(60, [[0, 'rgba(190,60,90,.4)'], [.5, 'rgba(150,40,70,.14)'], [1, 'rgba(150,40,70,0)']]);
+          spK = amber ? sprite(60, [[0, 'rgba(200,140,70,.3)'], [.5, 'rgba(160,104,48,.1)'], [1, 'rgba(160,104,48,0)']])
+                      : sprite(60, [[0, 'rgba(190,60,90,.4)'], [.5, 'rgba(150,40,70,.14)'], [1, 'rgba(150,40,70,0)']]);
           D = Array.from({ length: Math.round(Math.min(120, Math.max(50, w * h / 8000))) }, () => nd(true));
           K = Array.from({ length: 6 }, () => ({ x: rnd(0, w), y: rnd(0, h), r: rnd(60, 140), ph: rnd(0, TAU) }));
         },
@@ -750,39 +765,7 @@ const HX = (() => {
         }
       };
     },
-    whisky(st) {
-      let M = [], G = [], w = 1, h = 1, spM, spG;
-      const nm = any => ({ x: rnd(-160, w * .95), y: rnd(h * .25, h + 60), r: rnd(140, 340), vx: rnd(8, 20), vy: rnd(-14, -5), life: rnd(9, 15), age: any ? rnd(0, 12) : 0 });
-      return {
-        init(W, H) {
-          w = W; h = H;
-          spM = sprite(80, [[0, 'rgba(240,152,62,.62)'], [.4, 'rgba(214,122,44,.26)'], [1, 'rgba(196,110,40,0)']]);
-          spG = sprite(8, [[0, 'rgba(235,252,255,1)'], [.4, 'rgba(190,240,255,.6)'], [1, 'rgba(190,240,255,0)']]);
-          M = Array.from({ length: 22 }, () => nm(true));
-          const g = st.geo.stage;
-          G = Array.from({ length: 12 }, (_, i) => ({ x: i < 8 ? rnd(g.l, g.r) : rnd(0, w), y: i < 8 ? rnd(g.t + 40, g.b) : rnd(0, h), l: rnd(6, 14), sp: rnd(.5, 1.3), ph: rnd(0, TAU) }));
-        },
-        update(dt) {
-          for (const m of M) { m.age += dt; m.x += m.vx * dt; m.y += m.vy * dt; if (m.age > m.life) Object.assign(m, nm(false)); }
-        },
-        draw(c, t) {
-          c.globalCompositeOperation = 'screen';
-          for (const m of M) {
-            const k = m.age / m.life, s = m.r * (1 + k * .7);
-            c.globalAlpha = Math.sin(Math.PI * Math.min(1, k)) * .9 * st.safe(m.x, m.y, .6);
-            c.drawImage(spM, m.x - s, m.y - s * .7, s * 2, s * 1.4);
-          }
-          c.globalCompositeOperation = 'lighter';
-          for (const g of G) {
-            const a = Math.pow(Math.max(0, Math.sin(t * g.sp + g.ph)), 14) * st.safe(g.x, g.y, .4);
-            if (a < .02) continue;
-            c.globalAlpha = a; c.drawImage(spG, g.x - g.l * .6, g.y - g.l * .6, g.l * 1.2, g.l * 1.2);
-            star4(c, g.x, g.y, g.l * a, a, '#e6fbff');
-          }
-          c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
-        }
-      };
-    }
+    whisky(st) { return FX.premium(st, true); }
   };
 
   // 크리스마스: 사진 등장 순간 사진 위로 터지는 금가루(전경 캔버스)
@@ -836,21 +819,31 @@ const HX = (() => {
 
   function fitPhotos(st) {
     const mob = innerWidth <= 760, hb = HB * (mob ? .6 : 1), gapK = mob ? .6 : 1;
-    const avail = Math.max(60, st.stage.clientWidth - 12), maxH = st.stage.clientHeight - (mob ? 18 : 32) - 8;
+    let avail;
+    if (mob) { st.stage.style.width = ''; avail = Math.max(60, st.stage.clientWidth - 12); }
+    else {
+      const cs = getComputedStyle(st.inn), inner = st.inn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      avail = Math.max(200, Math.min(MAXW, inner - st.copy.offsetWidth - (parseFloat(cs.columnGap) || 0) - 8));
+    }
+    const maxH = st.stage.clientHeight - (mob ? 18 : BASE) - 8;
     // 이미지별 배율: 병 = hb, 세트는 상자 ≤ hb×1.05
     const sc = st.imgs.map(im => { const M = im.M || { bt: im.el.naturalHeight || 1, bx: 0 }; return Math.min(hb / M.bt, M.bx ? hb * 1.05 / M.bx : Infinity, maxH / (M.bx || M.bt)); });
     let tot = 0;
     st.imgs.forEach((im, j) => { const M = im.M; tot += M ? (M.r - M.l) * sc[j] : 100; if (j) tot += (st.cfg.gap[j - 1] || 0) * gapK; });
     const f = Math.min(1, avail / Math.max(1, tot));
+    let used = 0;
     st.imgs.forEach((im, j) => {
       const M = im.M; if (!M) return;
       let k = sc[j] * f;
       k = Math.min(k, .5); // 표시 크기 × 2 ≤ 원본
+      used += (M.r - M.l) * k + (j ? (st.cfg.gap[j - 1] || 0) * gapK * f : 0);
       im.el.style.height = (M.H * k).toFixed(2) + 'px';          // 원본 비율 유지(width: auto)
       im.ph.style.marginLeft = ((j ? (st.cfg.gap[j - 1] || 0) * gapK * f : 0) - M.l * k).toFixed(2) + 'px';
       im.ph.style.marginRight = (-(M.W - M.r) * k).toFixed(2) + 'px';
       im.ph.style.marginBottom = (-(M.H - M.b) * k).toFixed(2) + 'px'; // 내용 바닥을 같은 선에
     });
+    // 데스크톱: 무대 폭 = 사진 묶음 실제 폭 → [문구 + 사진] 묶음 전체가 화면 가운데(좌우 여백 같음)
+    if (!mob) st.stage.style.width = Math.ceil(used) + 'px';
   }
 
   function sizeCanvas(cv, ctx, w, h) {
@@ -1078,9 +1071,8 @@ const HX = (() => {
     hero = document.querySelector('.hero'); slidesEl = document.getElementById('slides');
     hero.classList.add('hx'); if (!reduce) hero.classList.add('hx-on');
     n = d.banners.length;
-    // 컨트롤: 하단 탭 바(진행 바·번호·짧은 제목) + 일시정지, 좌우 화살표는 배너 양옆
-    const SHORT = { b2b: '기업 선물', gift: '크리스마스 선물', premium: '프리미엄', deal: '특가', whisky: '스피릿' };
-    hero.querySelector('.ctl .in').innerHTML = `<div class="hx-tabs" id="dots" role="tablist" aria-label="배너 선택">${d.banners.map((b, i) => `<button type="button" role="tab" aria-label="${i + 1}번 배너: ${esc(b.eyebrow)}"><i></i><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="tt">${esc(SHORT[b.key] || b.eyebrow)}</span></button>`).join('')}</div><button type="button" id="pause" class="hx-pause"></button><span class="count hx-sr" id="count" aria-live="polite"></span>`;
+    // 컨트롤: 하단 가운데 진행 바(바만) + 일시정지, 좌우 화살표는 배너 양옆
+    hero.querySelector('.ctl .in').innerHTML = `<div class="hx-tabs" id="dots" role="tablist" aria-label="배너 선택">${d.banners.map((b, i) => `<button type="button" role="tab" aria-label="${i + 1}번 배너: ${esc(b.eyebrow)}"><i></i></button>`).join('')}</div><button type="button" id="pause" class="hx-pause"></button><span class="count hx-sr" id="count" aria-live="polite"></span>`;
     hero.insertAdjacentHTML('beforeend', `<button type="button" id="prev" class="hx-arrow hx-prev" aria-label="이전 배너">${ICON.prev}</button><button type="button" id="next" class="hx-arrow hx-next" aria-label="다음 배너">${ICON.next}</button>`);
     dotsEl = document.getElementById('dots'); countEl = document.getElementById('count'); pauseBtn = document.getElementById('pause');
     slidesEl.innerHTML = `<div class="hx-track">${d.banners.map((b, i) => slideHTML(b, i, d)).join('')}</div>`;
@@ -1140,9 +1132,28 @@ document.addEventListener('click', e => {
   toast(what === '홈' ? '지금 보고 계신 화면이 홈입니다' : `${what} 화면은 다음 단계에서 제작합니다`);
 });
 
+// 메인 배너 5개 (data.json의 banners 대신 이 목록을 사용)
+const BANNERS = [
+  { key: 'gift', script: 'Cheers to the Holidays!', eyebrow: '연말 선물 기획전', title: '설렘이 깊어지는 12월,<br>와인이 있는 크리스마스',
+    lead: '일 년에 한 번, 이 계절을 위한 특별한 와인.', cta: '선물세트 보기 →', todo: '선물세트(302)', cta2: '대량 주문 견적', todo2: '견적 요청(502)',
+    items: [{ name: '산타 아니타 글루바인 Santa Anita Gluhwein', img: 'img/x_santaanita.png' }, { name: '모젤 크리스마스 리슬링 Mosel Christmas Riesling', img: 'img/x_riesling.png' }, { name: '모젤 크리스마스 로제 Mosel Christmas Rose', img: 'img/x_rose.png' }] },
+  { key: 'b2b', eyebrow: 'WINE', title: '일상의 즐거움부터<br>특별한 순간까지',
+    lead: '세계 각국의 2,000여 종 와인, 당신의 취향에 맞는 와인을 만나보세요.', cta: '와인 둘러보기 →', todo: '와인 목록(100)', cta2: '매장 상담 안내', todo2: '매장 안내(050)',
+    items: [{ name: '클라우디 베이 쇼비뇽 블랑 Cloudy Bay Sauvignon Blanc', img: 'img/b_cloudybay.png' }, { name: '판티니 그랑 뀌베 비앙코 Fantini Gran Cuvee Bianco', img: 'img/b_fantini.png' }, { name: '모엣 샹동 브뤼 임페리얼 기프트 박스 Moet & Chandon Brut Imperial', img: 'img/b_moet.png' }] },
+  { key: 'premium', eyebrow: 'PREMIUM COLLECTION', title: '그랑크뤼와<br>프레스티지 샴페인',
+    lead: '샤또 마고, 크리스탈, 돔 페리뇽까지. 특별한 날을 위한 서울와인 셀렉션.', cta: '컬렉션 보기 →', todo: '프리미엄(400)', cta2: '매장 상담 안내', todo2: '매장 안내(050)',
+    items: [{ name: '루이 로드레 크리스탈 로제 Louis Roederer Cristal Rose', img: 'img/p_cristalrose.png' }, { name: '돔 페리뇽 빈티지 2015 Dom Perignon Vintage 2015', img: 'img/p_domperignon.png' }, { name: '샤또 마고 2015 Chateau Margaux 2015', img: 'img/p_margaux2015.png' }] },
+  { key: 'whisky', eyebrow: 'SPIRITS', title: '싱글몰트부터 블렌디드까지,<br>위스키 200여 종',
+    lead: '글렌피딕, 맥캘란, 발렌타인. 선물용 케이스 상품도 함께 준비했습니다.', cta: '위스키 보기 →', todo: '위스키(201)', cta2: '스피릿 전체', todo2: '스피릿(200)',
+    items: [{ name: '글렌피딕 18년 Glenfiddich 18 Years Old', img: 'img/w_glenfiddich18.png' }, { name: "발렌타인 21년 Ballantine's 21 Years Old", img: 'img/w_ballantines21.png' }, { name: '맥캘란 12년 쉐리 오크 The Macallan 12 Sherry Oak', img: 'img/w_macallan12.png' }] },
+  { key: 'event', eyebrow: '기업 선물 · 행사 · 웨딩', title: '행사 와인,<br>수량과 예산만 알려주세요',
+    lead: '2,000여 종 셀렉션에서 담당자가 용도에 맞는 추천 리스트와 견적서를 보내드립니다.', cta: '견적 요청하기 →', todo: '견적 요청(502)', cta2: '선물세트 보기', todo2: '선물세트(302)',
+    items: [{ name: '아트 인 더 글라스 와인 선물세트 Art in the Glass Gift Set', img: 'img/e_giftset_art.webp' }, { name: '프랑수아 마르트노 샤블리·피노 누아 2본 선물세트 Francois Martenot Gift Set', img: 'img/e_giftset_duo.webp' }] }
+];
+
 fetch('data.json').then(r => r.json()).then(d => {
   // hero banners
-  HX.init(d);
+  HX.init(Object.assign({}, d, { banners: BANNERS }));
   document.getElementById('tiles').innerHTML = d.tiles.map(t => `<a class="tile" href="#" data-todo="${esc(t.title)} (${t.code})"><b>${esc(t.title)}</b><span>${esc(t.sub)}</span><img src="${t.img}" alt="" loading="lazy"><span class="code">${t.code}</span></a>`).join('');
   document.getElementById('premium').innerHTML = d.premium.map(card).join('');
   document.getElementById('spirits').innerHTML = d.spirits.map(card).join('');
