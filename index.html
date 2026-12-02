@@ -377,7 +377,7 @@ footer b { color: #FFFFFF; }
   box-shadow: inset 0 0 0 1px rgba(236, 202, 132, .7), inset 0 0 0 6px rgba(20, 14, 10, .55), inset 0 0 0 7px rgba(236, 202, 132, .35), 0 0 60px rgba(240, 196, 120, .18); }
 .hx-niche::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 250, 236, .35), rgba(255, 250, 236, 0) 40%); animation: hxBreath 7s ease-in-out infinite; }
 .hx-aura { left: 50%; bottom: 40px; width: 640px; height: 480px; margin-left: -320px; background: radial-gradient(closest-side, rgba(255, 216, 146, .5), rgba(222, 168, 86, .2) 48%, rgba(214, 160, 80, 0)); animation: hxHalo 7s ease-in-out infinite; }
-.hx-floor { left: -110px; right: -110px; bottom: 0; height: 72px; background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(255, 222, 160, .3), rgba(255, 222, 160, 0)); }
+.hx-floor { left: -70px; right: -70px; bottom: 0; height: 72px; background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(255, 222, 160, .3), rgba(255, 222, 160, 0)); }
 .hx-floor::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; height: 1px; background: linear-gradient(90deg, rgba(232, 196, 120, 0), rgba(240, 206, 136, .7), rgba(232, 196, 120, 0)); }
 .s-premium .hx-beam { background: linear-gradient(180deg, rgba(255, 228, 170, .5), rgba(240, 196, 120, .12) 62%, rgba(240, 196, 120, 0)); }
 /* 강조 글자: 진한 금 → 샴페인 금 그라데이션, 천천히 빛이 흐름 */
@@ -413,7 +413,7 @@ footer b { color: #FFFFFF; }
   animation: hxBreath 7s ease-in-out infinite; }
 .hx-silverbeam::before { content: ""; position: absolute; inset: 0; background: conic-gradient(at 50% 0, rgba(200, 220, 250, 0) 0deg 146deg, rgba(200, 220, 250, .12) 166deg, rgba(210, 228, 252, .18) 180deg, rgba(200, 220, 250, .12) 194deg, rgba(200, 220, 250, 0) 214deg 360deg); }
 .hx-silverbeam::after { content: ""; position: absolute; left: 50%; top: 100px; width: 360px; height: 180px; margin-left: -180px; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 249, 255, .75), rgba(220, 234, 255, .25) 55%, rgba(220, 234, 255, 0)); }
-.hx-icefloor { left: -60px; right: -60px; bottom: 0; height: 72px; background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(200, 222, 250, .22), rgba(200, 222, 250, 0)); }
+.hx-icefloor { left: 0; right: 0; bottom: 0; height: 72px; background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(200, 222, 250, .22), rgba(200, 222, 250, 0)); }
 .hx-icefloor::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; height: 1px; background: linear-gradient(90deg, rgba(200, 222, 250, 0), rgba(220, 234, 255, .7), rgba(200, 222, 250, 0)); }
 .s-whisky .eyebrow { color: #E3B56E; }
 .s-whisky .lead { color: #D9E0E8; }
@@ -431,10 +431,12 @@ footer b { color: #FFFFFF; }
 /* 데스크톱 배치: [문구 + 사진] 묶음을 화면 가운데로, 좌우 여백 같게 · 사진 바닥선 = 버튼 아래선(모든 배너 같은 높이) */
 @media (min-width: 761px) {
   .hx .slide { display: flex; flex-direction: column; }
-  /* 배치 통일 규칙: 글자 묶음은 왼쪽 화살표 안쪽 40px에서 시작, 와인 묶음은 오른쪽 화살표 안쪽 40px에서 끝(양쪽 여백 같음).
-     화살표 위치 = max(20px, (화면폭 - 1280px)/2 - 116px), 화살표 폭 52px → 안쪽 여백 = 화살표 위치 + 52 + 40 */
-  .hx .slide .in { flex: 1 0 auto; width: 100%; max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 48px;
-    padding-inline: calc(max(20px, (100% - 1280px) / 2 - 116px) + 92px); }
+  /* 배치 규칙(5개 배너 공통): 내용 영역 = 두 화살표 사이. 화살표 위치 = max(20px, (화면폭-1280px)/2 - 116px), 폭 52px.
+     글자 시작점 = 왼쪽 화살표 끝 + 60px, 와인 묶음(아치·트리 등 장식 포함) 오른쪽 끝 = 오른쪽 화살표 앞 60px.
+     좁은 화면에서는 와인 묶음이 먼저 작아짐(JS fitPhotos) */
+  .hx .slide .in { flex: 1 0 auto; width: 100%; max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 72px;
+    padding-inline: calc(max(20px, (100% - 1280px) / 2 - 116px) + 112px); }
+  .s-premium .hx-shafts { left: -70px; right: -70px; width: auto; margin-left: 0; }
   .hx-copy { flex: 0 0 auto; width: min(560px, 52%); }
   .hx-copy .lead { max-width: 27em; } /* 설명 글: 길면 단어 단위로 2줄 */
   .hx-stage { flex: 0 0 auto; }
@@ -593,7 +595,7 @@ const HX = (() => {
   const CFG = {
     b2b: { kw: [], gap: [8, 8], z: [1, 2, 3], M: [m(2160, 0, 52, 673, 2165, 725, 2170), m(1900, 0, 140, 972, 2416, 1000, 2534), m(3293, 3492, 19, 2322, 3505, 2336, 3520)] },
     whisky: { kw: [], gap: [-4, -14], z: [1, 2, 3], M: [m(1192, 1209, 221, 845, 1348, 1052, 1495), m(2047, 2172, 849, 2358, 2611, 3072, 3072), m(2783, 2813, 1383, 2736, 3566, 4096, 4096)] },
-    premium: { kw: ['그랑크뤼', '프레스티지'], gap: [-8, -6], z: [1, 2, 3], M: [m(2656, 2956, 105, 1900, 2990, 2000, 3000), m(3000, 0, 2, 932, 3000, 932, 3000), m(2168, 0, 100, 622, 2168, 724, 2172)] },
+    premium: { pad: 70, kw: ['그랑크뤼', '프레스티지'], gap: [-8, -6], z: [1, 2, 3], M: [m(2656, 2956, 105, 1900, 2990, 2000, 3000), m(3000, 0, 2, 932, 3000, 932, 3000), m(2168, 0, 100, 622, 2168, 724, 2172)] },
     gift: { kw: [], gap: [12, 12], z: [1, 2, 3], M: [m(1978, 2134, 404, 1616, 2400, 1792, 2400), m(2288, 0, 497, 1354, 2379, 1792, 2400), m(2220, 0, 478, 1314, 2400, 1792, 2400)] },
     deal: { kw: [], gap: [8, 8], z: [1, 2, 3], M: [] },
     event: { kw: ['수량', '예산'], gap: [26], z: [1, 2], M: [m(700, 846, 6, 893, 863, 900, 900), m(760, 888, 115, 785, 894, 900, 900)] }
@@ -887,10 +889,12 @@ const HX = (() => {
   function fitPhotos(st) {
     const mob = innerWidth <= 760, hb = HB * (mob ? .6 : 1), gapK = mob ? .6 : 1;
     let avail;
-    if (mob) { st.stage.style.width = ''; avail = Math.max(60, st.stage.clientWidth - 12); }
+    if (mob) { st.stage.style.width = ''; st.stage.style.marginLeft = st.stage.style.marginRight = ''; avail = Math.max(60, st.stage.clientWidth - 12); }
     else {
       const cs = getComputedStyle(st.inn), inner = st.inn.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      avail = Math.max(200, Math.min(MAXW, inner - st.copy.offsetWidth - (parseFloat(cs.columnGap) || 0) - 8));
+      const pad = st.cfg.pad || 0; // 사진 뒤 장식(아치 등)이 차지하는 좌우 폭
+      st.stage.style.marginLeft = st.stage.style.marginRight = pad ? pad + 'px' : '';
+      avail = Math.max(120, Math.min(MAXW, inner - st.copy.offsetWidth - (parseFloat(cs.columnGap) || 0) - 2 * pad - 4));
     }
     const maxH = st.stage.clientHeight - (mob ? 18 : BASE) - 8;
     // 이미지별 배율: 병 = hb, 세트는 상자 ≤ hb×1.05
@@ -959,6 +963,8 @@ const HX = (() => {
     for (let i = 1; i < pts.length; i++) { const [px, py] = pts[i - 1], [qx, qy] = pts[i]; d += `Q${px} ${py} ${((px + qx) / 2).toFixed(1)} ${((py + qy) / 2).toFixed(1)}`; }
     d += `L${PW + 140} ${SH}Z`;
     st.el.querySelector('.hx-snow').innerHTML = `<svg viewBox="0 0 ${PW} ${SH}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hxSn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6eef9"/><stop offset="1" stop-color="#c3d2e8"/></linearGradient></defs><path d="${d}" fill="url(#hxSn)"/><path d="${d}" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".9"/></svg>`;
+    // 트리: 데스크톱은 오른쪽 끝을 와인 묶음 오른쪽 끝에 맞춰 화살표와 겹치지 않게
+    const tree = st.el.querySelector('.hx-tree'); if (tree) tree.style.right = mob ? '' : Math.max(0, PW - st.geo.stage.r).toFixed(0) + 'px';
     // 오너먼트: 문구·사진 라벨을 가리지 않는 위치(사진 묶음 위쪽, 가장자리)
     const g = st.geo.stage, orns = st.el.querySelectorAll('.hx-orn');
     const center = st.imgs[1] || st.imgs[0];
