@@ -354,15 +354,15 @@ footer b { color: #FFFFFF; }
 @keyframes hxWrite { from { opacity: .2; clip-path: inset(-20% 100% -20% 0); } to { opacity: 1; clip-path: inset(-20% -5% -20% 0); } }
 
 /* 3 · premium: 호텔 라운지·명품 매장. 깊은 와인색→검정, 금빛 빛줄기·후광·바닥 반사, 금 장식선 */
-.s-premium { background: #0c0507; }
+.s-premium { background: #090706; }
+/* 배경은 거의 검정(따뜻한 흑갈색) — 와인과 경쟁하지 않게 색을 빼고, 빛은 와인 뒤에만 */
 .s-premium .hx-grad { background:
-    radial-gradient(ellipse 40% 55% at 68% 44%, rgba(150, 28, 56, .58), rgba(150, 28, 56, 0) 70%),
-    radial-gradient(ellipse 55% 75% at 10% 100%, rgba(96, 14, 38, .6), rgba(96, 14, 38, 0) 70%),
-    radial-gradient(ellipse 35% 40% at 30% 18%, rgba(200, 150, 80, .08), rgba(200, 150, 80, 0) 70%),
-    linear-gradient(105deg, #0a0406 0%, #2b0b17 42%, #1c0810 68%, #060203 100%);
+    radial-gradient(ellipse 45% 60% at 70% 50%, rgba(120, 84, 44, .22), rgba(120, 84, 44, 0) 70%),
+    radial-gradient(ellipse 40% 50% at 20% 20%, rgba(90, 64, 36, .14), rgba(90, 64, 36, 0) 70%),
+    linear-gradient(105deg, #070605 0%, #15100c 45%, #0d0a08 70%, #050403 100%);
   animation: hxFlow 22s ease-in-out infinite alternate; }
 .s-premium .hx-vig { inset: 0; background: radial-gradient(ellipse 85% 95% at 55% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .55) 100%); }
-.s-premium .hx-velvet { inset: 0; background: linear-gradient(115deg, rgba(220, 180, 110, 0) 36%, rgba(230, 190, 120, .07) 47%, rgba(220, 180, 110, 0) 58%) 0 0 / 240% 100%; animation: hxVelvet 18s ease-in-out infinite alternate; }
+.s-premium .hx-velvet { inset: 0; background: linear-gradient(115deg, rgba(220, 180, 110, 0) 36%, rgba(230, 190, 120, .05) 47%, rgba(220, 180, 110, 0) 58%) 0 0 / 240% 100%; animation: hxVelvet 18s ease-in-out infinite alternate; }
 /* 금색 장식선: 얇은 테두리 + 네 귀퉁이 꺾쇠 + 위아래 가운데 작은 마름모 */
 .hx-frame { inset: 32px; border: 1px solid rgba(214, 178, 112, .18); }
 .hx-frame::before { content: ""; position: absolute; inset: -5px; --c: rgba(232, 198, 128, .75);
@@ -374,13 +374,17 @@ footer b { color: #FFFFFF; }
 .hx-frame::after { content: ""; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px; margin-left: -3.5px; transform: rotate(45deg); background: #e2c07e; box-shadow: 0 0 8px rgba(240, 200, 120, .6); }
 /* 와인 위 금빛 빛줄기(여러 갈래) · 와인 뒤 후광 · 바닥 반사광 */
 .hx-shafts { left: 50%; top: -200px; width: 1100px; height: calc(100% + 200px); margin-left: -550px;
-  background: repeating-conic-gradient(from 160deg at 50% 0, rgba(255, 222, 150, 0) 0deg 5deg, rgba(255, 214, 140, .13) 5deg 6.4deg, rgba(255, 222, 150, 0) 6.4deg 11deg);
+  background: repeating-conic-gradient(from 160deg at 50% 0, rgba(255, 222, 150, 0) 0deg 5deg, rgba(255, 214, 140, .07) 5deg 6.4deg, rgba(255, 222, 150, 0) 6.4deg 11deg);
   -webkit-mask: radial-gradient(ellipse 50% 100% at 50% 0, #000 30%, transparent 88%); mask: radial-gradient(ellipse 50% 100% at 50% 0, #000 30%, transparent 88%);
   animation: hxShaft 8s ease-in-out infinite alternate; }
 @keyframes hxShaft { from { opacity: .4; } to { opacity: 1; } }
+.hx-niche { left: -70px; right: -70px; top: 0; bottom: 72px; border-radius: 50% 50% 0 0 / 34% 34% 0 0; overflow: hidden;
+  background: radial-gradient(ellipse 85% 80% at 50% 40%, #FFF4DC 0%, #F6DEAE 34%, #E2BC7E 60%, #B98C52 84%, #8A6234 100%);
+  box-shadow: inset 0 0 0 1px rgba(236, 202, 132, .7), inset 0 0 0 6px rgba(20, 14, 10, .55), inset 0 0 0 7px rgba(236, 202, 132, .35), 0 0 60px rgba(240, 196, 120, .18); }
+.hx-niche::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 250, 236, .35), rgba(255, 250, 236, 0) 40%); animation: hxBreath 7s ease-in-out infinite; }
 .hx-aura { left: 50%; bottom: 40px; width: 640px; height: 480px; margin-left: -320px; background: radial-gradient(closest-side, rgba(255, 216, 146, .5), rgba(222, 168, 86, .2) 48%, rgba(214, 160, 80, 0)); animation: hxHalo 7s ease-in-out infinite; }
-.hx-floor { left: 50%; bottom: 0; width: 820px; height: 72px; margin-left: -410px; background: radial-gradient(ellipse 50% 70% at 50% 0, rgba(255, 220, 156, .26), rgba(255, 220, 156, 0)); }
-.hx-floor::before { content: ""; position: absolute; left: 8%; right: 8%; top: 0; height: 1px; background: linear-gradient(90deg, rgba(232, 196, 120, 0), rgba(240, 206, 136, .7), rgba(232, 196, 120, 0)); }
+.hx-floor { left: -110px; right: -110px; bottom: 0; height: 72px; background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(255, 222, 160, .3), rgba(255, 222, 160, 0)); }
+.hx-floor::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; height: 1px; background: linear-gradient(90deg, rgba(232, 196, 120, 0), rgba(240, 206, 136, .7), rgba(232, 196, 120, 0)); }
 .s-premium .hx-beam { background: linear-gradient(180deg, rgba(255, 228, 170, .5), rgba(240, 196, 120, .12) 62%, rgba(240, 196, 120, 0)); }
 /* 강조 글자: 진한 금 → 샴페인 금 그라데이션, 천천히 빛이 흐름 */
 .s-premium .hx-kw { background-image: linear-gradient(100deg, #b4863a 0%, #e8c780 16%, #fff3d4 30%, #d9b066 44%, #a5762b 60%, #edd08e 78%, #c4954a 100%); filter: drop-shadow(0 0 14px rgba(230, 180, 90, .25)); }
@@ -395,8 +399,8 @@ footer b { color: #FFFFFF; }
 .hero.hx-on .slide.play .hx-beam, .hero.hx-on .slide.play .hx-pool { animation: hxFlicker 1.7s linear .15s both, hxBreath 5s ease-in-out 1.9s infinite; }
 @keyframes hxFlicker { 0% { opacity: 0; } 6% { opacity: .8; } 9% { opacity: .05; } 14% { opacity: .9; } 17% { opacity: .15; } 24% { opacity: .65; } 27% { opacity: .1; } 40%, 100% { opacity: 1; } }
 @keyframes hxBreath { 0%, 100% { opacity: 1; } 50% { opacity: .84; } }
-.s-premium .hx-img { filter: drop-shadow(0 0 22px rgba(255, 204, 128, .16)) drop-shadow(0 14px 14px rgba(0, 0, 0, .55));
-  -webkit-box-reflect: below 0 linear-gradient(transparent 74%, rgba(255, 255, 255, .2)); } /* 바닥에 살짝 비치는 반사 */
+.s-premium .hx-img { filter: drop-shadow(0 16px 16px rgba(30, 16, 4, .45)) drop-shadow(0 2px 3px rgba(30, 16, 4, .35));
+  -webkit-box-reflect: below 0 linear-gradient(transparent 76%, rgba(255, 255, 255, .26)); } /* 바닥에 살짝 비치는 반사 */
 
 /* 4 · deal 밝은 골드 */
 .s-deal .hx-grad { background: radial-gradient(ellipse 55% 70% at 72% 55%, rgba(255, 248, 222, .95), rgba(255, 240, 200, 0) 70%), radial-gradient(ellipse 40% 50% at 10% 10%, rgba(255, 226, 150, .6), rgba(255, 226, 150, 0) 70%), linear-gradient(100deg, #F6E5C1 0%, #EDD39C 55%, #E4C283 100%); animation: hxFlow 15s ease-in-out infinite alternate; }
@@ -435,7 +439,8 @@ footer b { color: #FFFFFF; }
   .hx-frame { inset: 22px; }
   .hx-shafts { width: 640px; margin-left: -320px; }
   .hx-aura { width: 380px; height: 300px; margin-left: -190px; bottom: 10px; }
-  .hx-floor { width: 400px; height: 18px; margin-left: -200px; }
+  .hx-floor { left: 2%; right: 2%; height: 18px; }
+  .hx-niche { left: 6%; right: 6%; bottom: 18px; }
   .hx-sun { width: 640px; height: 640px; margin: -320px 0 0 -320px; }
   .hx-sunglow { width: 400px; height: 400px; margin: -200px 0 0 -200px; }
   .s-gift .hx-halo { width: 400px; height: 320px; margin-left: -200px; }
@@ -614,7 +619,7 @@ const HX = (() => {
   const BG = {
     b2b: ['<div class="hx-grad"></div><div class="hx-rays"></div>', '', '<div class="hx-glow"></div>'],
     gift: ['<div class="hx-grad"></div>' + TREE, '<div class="hx-snow"></div><svg class="hx-lights" aria-hidden="true"></svg>' + ORN('hxO1', '#e3263a', '#6e0a16') + ORN('hxO2', '#f2c14e', '#94640f') + ORN('hxO3', '#22915f', '#0a3a26'), '<div class="hx-halo"></div>'],
-    premium: ['<div class="hx-grad"></div><div class="hx-velvet"></div><div class="hx-vig"></div>', '<div class="hx-frame"></div>', '<div class="hx-shafts"></div><div class="hx-aura"></div><div class="hx-beam"></div><div class="hx-floor"></div>'],
+    premium: ['<div class="hx-grad"></div><div class="hx-velvet"></div><div class="hx-vig"></div>', '<div class="hx-frame"></div>', '<div class="hx-shafts"></div><div class="hx-niche"></div><div class="hx-floor"></div>'],
     deal: ['<div class="hx-grad"></div>', '', '<div class="hx-sunglow"></div><div class="hx-sun"></div>'],
     whisky: ['<div class="hx-grad"></div><div class="hx-velvet"></div>', '', '<div class="hx-beam"></div><div class="hx-pool"></div>'],
     event: ['<div class="hx-grad"></div><div class="hx-rays"></div>', '', '<div class="hx-glow"></div>']
@@ -743,7 +748,7 @@ const HX = (() => {
           w = W; h = H;
           spD = sprite(6, [[0, 'rgba(255,240,200,1)'], [.35, 'rgba(240,196,110,.7)'], [1, 'rgba(240,196,110,0)']]);
           spK = amber ? sprite(60, [[0, 'rgba(200,140,70,.3)'], [.5, 'rgba(160,104,48,.1)'], [1, 'rgba(160,104,48,0)']])
-                      : sprite(60, [[0, 'rgba(190,60,90,.4)'], [.5, 'rgba(150,40,70,.14)'], [1, 'rgba(150,40,70,0)']]);
+                      : sprite(60, [[0, 'rgba(200,156,92,.16)'], [.5, 'rgba(160,120,64,.05)'], [1, 'rgba(160,120,64,0)']]);
           D = Array.from({ length: Math.round(Math.min(120, Math.max(50, w * h / 8000))) }, () => nd(true));
           K = Array.from({ length: 6 }, () => ({ x: rnd(0, w), y: rnd(0, h), r: rnd(60, 140), ph: rnd(0, TAU) }));
           // 프리미엄: 천천히 반짝이는 금가루(별빛) — 글자 영역은 st.safe로 흐리게
