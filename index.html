@@ -226,6 +226,8 @@ footer b { color: #FFFFFF; }
 .hx-cv { inset: 0; width: 100%; height: 100%; display: block; }
 .hx-fg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; display: block; }
 .hx-copy { position: relative; z-index: 2; min-width: 0; }
+/* 왼쪽 줄 맞춤: 큰 제목 첫 글자의 실제 시작점에 작은 글씨·설명·버튼을 맞춤(값은 JS가 글꼴로 계산) */
+.hx-copy .hx-script { margin-left: var(--ink-s, 0px); } .hx-copy .eyebrow { margin-left: var(--ink-e, 0px); } .hx-copy .lead { margin-left: var(--ink-l, 0px); } .hx-copy .ctas { margin-left: var(--ink-b, 0px); }
 .hx-stage { position: relative; height: 440px; min-width: 0; perspective: 1100px; }
 .hx-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .hx-fx > * { position: absolute; }
@@ -380,8 +382,7 @@ footer b { color: #FFFFFF; }
 /* 강조 글자: 진한 금 → 샴페인 금 그라데이션, 천천히 빛이 흐름 */
 .s-premium .hx-kw { background-image: linear-gradient(100deg, #b4863a 0%, #e8c780 16%, #fff3d4 30%, #d9b066 44%, #a5762b 60%, #edd08e 78%, #c4954a 100%); filter: drop-shadow(0 0 14px rgba(230, 180, 90, .25)); }
 .hero.hx-on .s-premium.play .hx-kw { animation: hxShim 4.5s ease-in-out calc(var(--d, 0ms) + .7s) infinite alternate; }
-.s-premium .eyebrow { display: flex; align-items: center; gap: 12px; color: #dcbb76; }
-.s-premium .eyebrow::before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, rgba(220, 187, 118, 0), #dcbb76); }
+.s-premium .eyebrow { color: #dcbb76; }
 .s-premium h1 { text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
 @keyframes hxVelvet { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 .hx-beam { left: 50%; top: -150px; width: 600px; height: calc(100% + 150px); margin-left: -300px; background: linear-gradient(180deg, rgba(255, 238, 200, .5), rgba(255, 226, 170, .12) 62%, rgba(255, 226, 170, 0)); clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%); filter: blur(8px); }
@@ -413,8 +414,7 @@ footer b { color: #FFFFFF; }
 .hx-silverbeam::after { content: ""; position: absolute; left: 50%; top: 100px; width: 360px; height: 180px; margin-left: -180px; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 249, 255, .75), rgba(220, 234, 255, .25) 55%, rgba(220, 234, 255, 0)); }
 .hx-icefloor { left: -60px; right: -60px; bottom: 0; height: 72px; background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(200, 222, 250, .22), rgba(200, 222, 250, 0)); }
 .hx-icefloor::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; height: 1px; background: linear-gradient(90deg, rgba(200, 222, 250, 0), rgba(220, 234, 255, .7), rgba(200, 222, 250, 0)); }
-.s-whisky .eyebrow { display: flex; align-items: center; gap: 12px; color: #E3B56E; }
-.s-whisky .eyebrow::before { content: ""; width: 34px; height: 1px; background: #E3B56E; }
+.s-whisky .eyebrow { color: #E3B56E; }
 .s-whisky .lead { color: #D9E0E8; }
 .s-whisky .hx-kw { background-image: linear-gradient(100deg, #C9873A 0%, #F4C98A 30%, #FFE9C4 46%, #D9984A 62%, #C9873A 100%); }
 .slide.dark.s-whisky .btn:not(.ghost) { background: #E0A65C; color: #1A1206; }
@@ -970,8 +970,25 @@ const HX = (() => {
 
   function resetPar(st) { st.parEl.style.transform = ''; st.copy.style.transform = ''; st.grp.style.transform = ''; }
 
+  // 글자의 실제 잉크 왼쪽 여백(px): 큰 글씨일수록 첫 글자 안쪽 여백이 커서 작은 글씨가 튀어나와 보임
+  const inkCv = document.createElement('canvas').getContext('2d');
+  function inkLeft(el) {
+    if (!el) return 0;
+    const t = el.textContent.trim(); if (!t) return 0;
+    const cs = getComputedStyle(el);
+    inkCv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    return -inkCv.measureText(t[0]).actualBoundingBoxLeft || 0;
+  }
+  function alignCopy(st) {
+    const c = st.copy, h = inkLeft(c.querySelector('h1'));
+    const set = (k, el) => c.style.setProperty(k, Math.max(0, h - inkLeft(el)).toFixed(1) + 'px');
+    set('--ink-s', c.querySelector('.hx-script')); set('--ink-e', c.querySelector('.eyebrow')); set('--ink-l', c.querySelector('.lead'));
+    c.style.setProperty('--ink-b', Math.max(0, h).toFixed(1) + 'px');
+  }
+
   function layout() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
+    S.forEach(alignCopy);
     par.on = false; // 마우스 패럴랙스 사용 안 함
     S.forEach(resetPar);
     S.forEach(st => { fitPhotos(st); measure(st); if (st.bfx) st.bfx.reset(); });
@@ -1176,6 +1193,7 @@ const HX = (() => {
     sync();
     setActive(0);
     layout();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layout());
     last = performance.now();
     requestAnimationFrame(tick);
   }
@@ -1216,13 +1234,13 @@ const BANNERS = [
     items: [{ name: '산타 아니타 글루바인 Santa Anita Gluhwein', img: 'img/x_santaanita.png' }, { name: '모젤 크리스마스 리슬링 Mosel Christmas Riesling', img: 'img/x_riesling.png' }, { name: '모젤 크리스마스 로제 Mosel Christmas Rose', img: 'img/x_rose.png' }] },
   { key: 'b2b', eyebrow: 'WINE', title: '일상의 즐거움부터<br>특별한 순간까지',
     lead: '세계 각국의 2,000여 종 와인, 당신의 취향에 맞는 와인을 만나보세요.', cta: '와인 둘러보기 →', todo: '와인 목록(100)', cta2: '매장 상담 안내', todo2: '매장 안내(050)',
-    items: [{ name: '클라우디 베이 쇼비뇽 블랑 Cloudy Bay Sauvignon Blanc', img: 'img/b_cloudybay.png' }, { name: '판티니 그랑 뀌베 비앙코 Fantini Gran Cuvee Bianco', img: 'img/b_fantini.png' }, { name: '모엣 샹동 브뤼 임페리얼 기프트 박스 Moet & Chandon Brut Imperial', img: 'img/b_moet.png' }] },
+    items: [{ name: '클라우디 베이 쇼비뇽 블랑 Cloudy Bay Sauvignon Blanc', img: 'img/b_cloudybay.png' }, { name: '판티니 그랑 뀌베 비앙코 Fantini Gran Cuvee Bianco', img: 'img/b_fantini.png' }, { name: '모엣 샹동 브뤼 임페리얼 기프트 박스 Moet & Chandon Brut Imperial', img: 'img/b_moet_fix.webp' }] },
   { key: 'premium', eyebrow: 'PREMIUM COLLECTION', title: '그랑크뤼와<br>프레스티지 샴페인',
     lead: '샤또 마고, 크리스탈, 돔 페리뇽까지. 특별한 날을 위한 서울와인 셀렉션.', cta: '컬렉션 보기 →', todo: '프리미엄(400)', cta2: '매장 상담 안내', todo2: '매장 안내(050)',
-    items: [{ name: '루이 로드레 크리스탈 로제 Louis Roederer Cristal Rose', img: 'img/p_cristalrose.png' }, { name: '돔 페리뇽 빈티지 2015 Dom Perignon Vintage 2015', img: 'img/p_domperignon.png' }, { name: '샤또 마고 2015 Chateau Margaux 2015', img: 'img/p_margaux2015.png' }] },
+    items: [{ name: '루이 로드레 크리스탈 로제 Louis Roederer Cristal Rose', img: 'img/p_cristalrose_fix.webp' }, { name: '돔 페리뇽 빈티지 2015 Dom Perignon Vintage 2015', img: 'img/p_domperignon.png' }, { name: '샤또 마고 2015 Chateau Margaux 2015', img: 'img/p_margaux2015.png' }] },
   { key: 'whisky', eyebrow: 'SPIRITS', title: '싱글몰트부터 블렌디드까지,<br>위스키 200여 종',
     lead: '글렌피딕, 맥캘란, 발렌타인. 선물용 케이스 상품도 함께 준비했습니다.', cta: '위스키 보기 →', todo: '위스키(201)', cta2: '스피릿 전체', todo2: '스피릿(200)',
-    items: [{ name: '글렌피딕 18년 Glenfiddich 18 Years Old', img: 'img/w_glenfiddich18.png' }, { name: "발렌타인 21년 Ballantine's 21 Years Old", img: 'img/w_ballantines21.png' }, { name: '맥캘란 12년 쉐리 오크 The Macallan 12 Sherry Oak', img: 'img/w_macallan12.png' }] },
+    items: [{ name: '글렌피딕 18년 Glenfiddich 18 Years Old', img: 'img/w_glenfiddich18.png' }, { name: "발렌타인 21년 Ballantine's 21 Years Old", img: 'img/w_ballantines21.png' }, { name: '맥캘란 12년 쉐리 오크 The Macallan 12 Sherry Oak', img: 'img/w_macallan12_fix.webp' }] },
   { key: 'event', eyebrow: '기업 선물 · 행사 · 웨딩', title: '행사 와인,<br>수량과 예산만 알려주세요',
     lead: '2,000여 종 셀렉션에서 담당자가 용도에 맞는 추천 리스트와 견적서를 보내드립니다.', cta: '견적 요청하기 →', todo: '견적 요청(502)', cta2: '선물세트 보기', todo2: '선물세트(302)',
     items: [{ name: '아트 인 더 글라스 와인 선물세트 Art in the Glass Gift Set', img: 'img/e_giftset_art_open.webp' }, { name: '프랑수아 마르트노 샤블리·피노 누아 2본 선물세트 Francois Martenot Gift Set', img: 'img/e_giftset_duo.webp' }] }
