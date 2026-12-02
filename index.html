@@ -303,8 +303,9 @@ footer b { color: #FFFFFF; }
 .hx-arrow { position: absolute; top: 50%; z-index: 5; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center;
   background: var(--c-glass); color: var(--c-ink); border: 1px solid var(--c-bd); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
   opacity: .35; transition: opacity .3s ease, transform .3s ease, background-color .3s, color .3s; }
-.hx-prev { left: max(16px, calc((100% - 1280px) / 2 - 56px)); }
-.hx-next { right: max(16px, calc((100% - 1280px) / 2 - 56px)); }
+/* 좌우 화살표: 예전 위치보다 60px씩 바깥으로, 화면 가장자리에서는 최소 20px */
+.hx-prev { left: max(20px, calc((100% - 1280px) / 2 - 116px)); }
+.hx-next { right: max(20px, calc((100% - 1280px) / 2 - 116px)); }
 .hero.hx:hover .hx-arrow, .hx-arrow:focus-visible { opacity: 1; }
 .hx-arrow:hover { transform: scale(1.06); }
 .hx-arrow svg { width: 22px; height: 22px; }
