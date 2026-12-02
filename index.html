@@ -63,12 +63,12 @@ p { margin: 0; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
 .slides::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-.slide .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; padding-block: 56px 0; min-height: 520px; }
+.slide .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; padding-block: 80px 56px; min-height: 600px; } /* 히어로 높이 600px: 문구·와인 묶음이 세로 가운데(하단 진행바 공간 감안) */
 .s-b2b { background: linear-gradient(100deg, #F6F1EA 0%, #EDE3D6 100%); }
 .s-gift { background: linear-gradient(100deg, #7A2435 0%, #5A1A28 100%); }
 .s-premium { background: linear-gradient(100deg, #2A1F22 0%, #3E2E33 100%); }
 .s-deal { background: linear-gradient(100deg, #F4E7CF 0%, #EAD6B0 100%); }
-.s-whisky { background: linear-gradient(100deg, #14100D 0%, #241B15 100%); }
+.s-whisky { background: linear-gradient(105deg, #060D18 0%, #0E1E36 100%); }
 .s-event { background: linear-gradient(100deg, #ECEEEF 0%, #D2D7DB 100%); }
 .slide.dark h1 { color: #FFFFFF; }
 .slide.dark .lead { color: var(--deep-text); }
@@ -193,7 +193,7 @@ footer b { color: #FFFFFF; }
   .util .btn { display: none; }
   .hero .in { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
   .kpi { margin-bottom: 8px; }
-  .slide .in { min-height: 0; }
+  .slide .in { min-height: 0; padding-bottom: 0; }
   .lineup img { height: calc(var(--h) * .62); }
   .tile span:not(.code) { display: block; max-width: 55%; }
   .ctl .in { padding-top: 0; }
@@ -409,9 +409,26 @@ footer b { color: #FFFFFF; }
 .s-deal .hx-img { filter: drop-shadow(0 18px 14px rgba(110, 70, 10, .28)) }
 
 /* 4 · whisky 스피릿: 프리미엄처럼 차분한 스포트라이트(짙은 에스프레소·호박색) */
-.s-whisky .hx-grad { background: radial-gradient(ellipse 60% 60% at 72% 40%, rgba(150, 98, 44, .34), rgba(150, 98, 44, 0) 72%), radial-gradient(ellipse 50% 70% at 18% 85%, rgba(74, 48, 26, .55), rgba(74, 48, 26, 0) 72%), repeating-linear-gradient(100deg, rgba(255, 255, 255, .016) 0 2px, rgba(255, 255, 255, 0) 2px 6px), linear-gradient(100deg, #100c0a 0%, #211812 50%, #100c0a 100%); animation: hxFlow 14s ease-in-out infinite alternate; }
-.s-whisky .hx-velvet { inset: 0; background: linear-gradient(115deg, rgba(190, 136, 70, 0) 30%, rgba(196, 142, 76, .13) 45%, rgba(190, 136, 70, 0) 60%) 0 0 / 240% 100%; animation: hxVelvet 12s ease-in-out infinite alternate; }
-.s-whisky .hx-img { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .5)); }
+/* 4 · whisky 스피릿 — 시안 A 미드나잇 네이비: 남색 배경 + 은빛 조명, 위스키 호박색이 돋보이게 */
+.s-whisky .hx-grad { background: radial-gradient(ellipse 50% 70% at 70% 45%, rgba(46, 86, 140, .45), rgba(46, 86, 140, 0) 70%), radial-gradient(ellipse 45% 60% at 12% 95%, rgba(24, 48, 90, .55), rgba(24, 48, 90, 0) 70%), linear-gradient(105deg, #060D18 0%, #0E1E36 48%, #0A1628 72%, #050A13 100%); animation: hxFlow 18s ease-in-out infinite alternate; }
+.s-whisky .hx-velvet { inset: 0; background: radial-gradient(ellipse 85% 95% at 55% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .5) 100%); }
+.hx-backlight { left: -160px; right: -160px; top: -90px; bottom: 20px; background: radial-gradient(ellipse 50% 55% at 50% 48%, rgba(224, 238, 255, .78) 0%, rgba(168, 200, 238, .42) 38%, rgba(90, 130, 190, .12) 62%, rgba(80, 120, 180, 0) 78%); animation: hxBreath 6s ease-in-out infinite; }
+/* 위에서 내려오는 빛: 경계 없이 번지는 원뿔 2겹 + 광원 빛무리. 아래로 갈수록 자연스럽게 사라짐 */
+.hx-silverbeam { left: 50%; top: -160px; width: 900px; height: calc(100% + 160px); margin-left: -450px; filter: blur(14px);
+  background: conic-gradient(at 50% 0, rgba(220, 234, 255, 0) 0deg 158deg, rgba(214, 230, 252, .16) 164deg, rgba(232, 242, 255, .48) 175deg, rgba(244, 249, 255, .6) 180deg, rgba(232, 242, 255, .48) 185deg, rgba(214, 230, 252, .16) 196deg, rgba(220, 234, 255, 0) 202deg 360deg);
+  -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .85) 50%, rgba(0, 0, 0, .4) 82%, transparent 100%); mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .85) 50%, rgba(0, 0, 0, .4) 82%, transparent 100%);
+  animation: hxBreath 7s ease-in-out infinite; }
+.hx-silverbeam::before { content: ""; position: absolute; inset: 0; background: conic-gradient(at 50% 0, rgba(200, 220, 250, 0) 0deg 146deg, rgba(200, 220, 250, .12) 166deg, rgba(210, 228, 252, .18) 180deg, rgba(200, 220, 250, .12) 194deg, rgba(200, 220, 250, 0) 214deg 360deg); }
+.hx-silverbeam::after { content: ""; position: absolute; left: 50%; top: 100px; width: 360px; height: 180px; margin-left: -180px; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 249, 255, .75), rgba(220, 234, 255, .25) 55%, rgba(220, 234, 255, 0)); }
+.hx-icefloor { left: -60px; right: -60px; bottom: 0; height: 72px; background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(200, 222, 250, .22), rgba(200, 222, 250, 0)); }
+.hx-icefloor::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; height: 1px; background: linear-gradient(90deg, rgba(200, 222, 250, 0), rgba(220, 234, 255, .7), rgba(200, 222, 250, 0)); }
+.s-whisky .eyebrow { display: flex; align-items: center; gap: 12px; color: #E3B56E; }
+.s-whisky .eyebrow::before { content: ""; width: 34px; height: 1px; background: #E3B56E; }
+.s-whisky .lead { color: #D9E0E8; }
+.s-whisky .hx-kw { background-image: linear-gradient(100deg, #C9873A 0%, #F4C98A 30%, #FFE9C4 46%, #D9984A 62%, #C9873A 100%); }
+.slide.dark.s-whisky .btn:not(.ghost) { background: #E0A65C; color: #1A1206; }
+.hx .slide.dark.s-whisky .btn.hx-cta { --glow: 224, 166, 92; }
+.s-whisky .hx-img { filter: drop-shadow(0 16px 16px rgba(0, 0, 0, .55)); }
 
 /* 5 · event 행사 와인(검정 선물세트): 차가운 펄 그레이 + 샴페인 빛 */
 .s-event .hx-grad { background: radial-gradient(ellipse 48% 60% at 78% 28%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%), radial-gradient(ellipse 50% 60% at 16% 92%, rgba(214, 192, 152, .4), rgba(214, 192, 152, 0) 70%), linear-gradient(100deg, #F1F2F3 0%, #E0E4E7 58%, #CDD3D8 100%); animation: hxFlow 16s ease-in-out infinite alternate; }
@@ -440,6 +457,9 @@ footer b { color: #FFFFFF; }
   .hx-shafts { width: 640px; margin-left: -320px; }
   .hx-aura { width: 380px; height: 300px; margin-left: -190px; bottom: 10px; }
   .hx-floor { left: 2%; right: 2%; height: 18px; }
+  .hx-backlight { left: 4%; right: 4%; bottom: 10px; }
+  .hx-silverbeam { width: 520px; margin-left: -260px; filter: blur(10px); }
+  .hx-icefloor { left: 2%; right: 2%; height: 18px; }
   .hx-niche { left: 6%; right: 6%; bottom: 18px; }
   .hx-sun { width: 640px; height: 640px; margin: -320px 0 0 -320px; }
   .hx-sunglow { width: 400px; height: 400px; margin: -200px 0 0 -200px; }
@@ -621,7 +641,7 @@ const HX = (() => {
     gift: ['<div class="hx-grad"></div>' + TREE, '<div class="hx-snow"></div><svg class="hx-lights" aria-hidden="true"></svg>' + ORN('hxO1', '#e3263a', '#6e0a16') + ORN('hxO2', '#f2c14e', '#94640f') + ORN('hxO3', '#22915f', '#0a3a26'), '<div class="hx-halo"></div>'],
     premium: ['<div class="hx-grad"></div><div class="hx-velvet"></div><div class="hx-vig"></div>', '<div class="hx-frame"></div>', '<div class="hx-shafts"></div><div class="hx-niche"></div><div class="hx-floor"></div>'],
     deal: ['<div class="hx-grad"></div>', '', '<div class="hx-sunglow"></div><div class="hx-sun"></div>'],
-    whisky: ['<div class="hx-grad"></div><div class="hx-velvet"></div>', '', '<div class="hx-beam"></div><div class="hx-pool"></div>'],
+    whisky: ['<div class="hx-grad"></div><div class="hx-velvet"></div>', '', '<div class="hx-silverbeam"></div><div class="hx-backlight"></div><div class="hx-icefloor"></div>'],
     event: ['<div class="hx-grad"></div><div class="hx-rays"></div>', '', '<div class="hx-glow"></div>']
   };
 
@@ -747,7 +767,7 @@ const HX = (() => {
         init(W, H) {
           w = W; h = H;
           spD = sprite(6, [[0, 'rgba(255,240,200,1)'], [.35, 'rgba(240,196,110,.7)'], [1, 'rgba(240,196,110,0)']]);
-          spK = amber ? sprite(60, [[0, 'rgba(200,140,70,.3)'], [.5, 'rgba(160,104,48,.1)'], [1, 'rgba(160,104,48,0)']])
+          spK = amber ? sprite(60, [[0, 'rgba(110,150,210,.22)'], [.5, 'rgba(70,110,170,.08)'], [1, 'rgba(70,110,170,0)']])
                       : sprite(60, [[0, 'rgba(200,156,92,.16)'], [.5, 'rgba(160,120,64,.05)'], [1, 'rgba(160,120,64,0)']]);
           D = Array.from({ length: Math.round(Math.min(120, Math.max(50, w * h / 8000))) }, () => nd(true));
           K = Array.from({ length: 6 }, () => ({ x: rnd(0, w), y: rnd(0, h), r: rnd(60, 140), ph: rnd(0, TAU) }));
